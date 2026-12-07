@@ -975,7 +975,7 @@ const products = [
     "category": "Other products",
     "brand": "Brand to confirm",
     "model": "Model to confirm",
-    "description": "Curved display on a desktop stand.",
+    "description": "49-inch curved display on a desktop stand.",
     "specification": "Screen size, resolution, and included accessories to confirm.",
     "photos": [
       {
