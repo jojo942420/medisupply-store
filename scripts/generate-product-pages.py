@@ -58,7 +58,8 @@ def supplies_products():
 def document(path, title, description, body, image=""):
     canonical = f"{ORIGIN}/{path}"
     brand = escape(BRAND)
-    social_image = f'\n  <meta property="og:image" content="{ORIGIN}/{escape(image)}">' if image else ""
+    image = image or "assets/brand/laboratory-hero.webp"
+    social_image = f'\n  <meta property="og:image" content="{ORIGIN}/{escape(image)}">'
     return f'''<!doctype html>
 <html lang="en-GH">
 <head>
@@ -67,10 +68,14 @@ def document(path, title, description, body, image=""):
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{canonical}">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{brand}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:url" content="{canonical}">{social_image}
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../product-pages.css">
 </head>
 <body>
