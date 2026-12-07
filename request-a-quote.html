@@ -37,13 +37,20 @@
     article a { font-weight: 650; }
     address { font-style: normal; }
     footer { border-top: 1px solid #d6e0d7; padding-block: 1rem; }
+    .analytics { width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto 1.5rem; padding: 1rem 1.25rem; border: 1px solid #d6e0d7; border-radius: .75rem; background: white; }
+    .analytics h2 { font-size: 1.15rem; margin-bottom: .45rem; }
+    .analytics button { font: inherit; border: 1px solid #17594e; border-radius: .5rem; padding: .5rem .75rem; cursor: pointer; margin: 0 .4rem .4rem 0; }
+    .analytics button:not(.button) { background: white; color: #17594e; }
+    .analytics button:focus-visible { outline: 3px solid #8c5c19; outline-offset: 3px; }
+    .analytics button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #aebf89; }
+    #analytics-status { margin-bottom: 0; }
     @media (min-width: 700px) {
       .hero { grid-template-columns: 1fr 1fr; }
       .cards { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
-<body>
+<body data-clarity-mask="true">
   <header><div class="wrap"><a href="./">PK Green Supply Venture</a></div></header>
   <main class="wrap">
     <section class="hero">
@@ -74,5 +81,60 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="./">PK Green Supply Venture homepage</a></div></footer>
+  <aside class="analytics" id="analytics" aria-labelledby="analytics-title" hidden>
+    <h2 id="analytics-title">Optional analytics</h2>
+    <p>If you allow it, Microsoft Clarity uses cookies and records interactions such as clicks and scrolling on this page to help us improve it. You can change your choice here at any time. <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</p>
+    <button class="button" type="button" data-analytics="allowed" aria-pressed="false">Allow analytics</button>
+    <button type="button" data-analytics="denied" aria-pressed="false">Keep analytics off</button>
+    <p id="analytics-status" role="status"></p>
+  </aside>
+  <script>
+    (() => {
+      const canonical = 'https://pkgreene.com/request-a-quote.html';
+      if (location.origin + location.pathname !== canonical || location.search) return;
+
+      const preferences = document.querySelector('#analytics');
+      const status = document.querySelector('#analytics-status');
+      const buttons = preferences.querySelectorAll('[data-analytics]');
+      const storageKey = 'pkgreen-quote-analytics-v1';
+      let choice;
+      try { choice = localStorage.getItem(storageKey); } catch {}
+
+      function updateStatus() {
+        buttons.forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.analytics === choice));
+        });
+        status.textContent = choice === 'allowed' ? 'Analytics allowed on this page.' : 'Analytics are off.';
+      }
+
+      function loadClarity() {
+        if (window.clarity) return;
+        const queue = (...args) => (queue.q ||= []).push(args);
+        window.clarity = queue;
+        queue('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        const script = document.createElement('script');
+        script.async = true;
+        script.referrerPolicy = 'no-referrer';
+        script.src = 'https://www.clarity.ms/tag/zpclsqhylv';
+        document.head.append(script);
+      }
+
+      buttons.forEach(button => button.addEventListener('click', () => {
+        choice = button.dataset.analytics;
+        try { localStorage.setItem(storageKey, choice); } catch {}
+        updateStatus();
+        if (choice === 'allowed') {
+          loadClarity();
+        } else if (window.clarity) {
+          window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+          location.reload();
+        }
+      }));
+
+      preferences.hidden = false;
+      updateStatus();
+      if (choice === 'allowed') loadClarity();
+    })();
+  </script>
 </body>
 </html>
