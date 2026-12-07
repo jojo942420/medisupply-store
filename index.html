@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="store-theme.css?v=open-layout-1">
-<link rel="stylesheet" href="storefront.css?v=product-pricing-2">
+<link rel="stylesheet" href="storefront.css?v=catalog-page-1">
 <link rel="icon" type="image/png" href="assets/brand/dek450-3d-mark.png">
 <link rel="stylesheet" href="guides.css?v=1">
 </head>
@@ -71,7 +71,7 @@
         <span class="chat-icon" aria-hidden="true"></span> WhatsApp
       </a>
       <a class="cart" id="cart" href="checkout.html" aria-label="Basket, 0 items">
-        <img src="assets/brand/checkout-shopping-cart.png" width="42" height="42" alt="">
+        <img src="assets/brand/checkout-shopping-cart-small.webp" width="42" height="42" alt="">
         <span id="cartCount" aria-hidden="true">0</span>
       </a>
     </div>
@@ -109,7 +109,7 @@
   <section class="shop wrap" id="catalog" aria-labelledby="catalog-title">
     <div class="shop-heading">
       <h2 id="catalog-title">Store supplies</h2>
-      <img class="store-photo" src="assets/products/urit-5160-hematology-analyzer-view-1.webp" width="298" height="300" alt="" decoding="async">
+      <img class="store-photo" src="assets/products/urit-5160-hematology-analyzer-view-1.webp" width="298" height="300" alt="" loading="lazy" decoding="async">
       <label class="search-field" for="search">
         <span class="search-label">Search supplies</span>
         <span class="search-control">
@@ -137,7 +137,9 @@
           <p id="resultCount" role="status"></p>
         </div>
         <div id="cartNotice" class="cart-notice" role="status"></div>
+        <p><a href="request-a-quote.html">Request a quote for your clinic or laboratory</a></p>
         <div class="grid" id="products"></div>
+        <button class="load-products" id="loadProducts" type="button" aria-controls="products" hidden>Show more products</button>
       </div>
     </div>
   </section>
@@ -205,7 +207,11 @@
 <script>
 let category="All";
 
+const pageSize = 18;
+let visibleCount = pageSize;
+
 const catalog = document.querySelector("#products");
+const loadProducts = document.querySelector("#loadProducts");
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[character]));
@@ -251,16 +257,29 @@ function productCard(product, index) {
     '</div></div>' + action + '</div></div></article>';
 }
 
-function render() {
+function render({ append = false } = {}) {
   const query = document.querySelector("#search").value.trim().toLowerCase();
   const items = products.map((product, index) => ({product, index})).filter(({product}) =>
     (category === "All" || product.category === category) &&
     [product.name, product.description, product.category, product.brand, product.model, product.specification]
       .join(" ").toLowerCase().includes(query));
   document.querySelector("#resultCount").textContent = items.length + (items.length === 1 ? " product" : " products");
-  catalog.innerHTML = items.length ? items.map(({product, index}) => productCard(product, index)).join("")
-    : '<div class="empty">No products match your search. Try another term or category.</div>';
+  const firstIndex = append ? catalog.children.length : 0;
+  const cards = items.slice(firstIndex, visibleCount).map(({product, index}) => productCard(product, index)).join("");
+  if (append) {
+    catalog.insertAdjacentHTML("beforeend", cards);
+  } else {
+    catalog.innerHTML = cards || '<div class="empty">No products match your search. Try another term or category.</div>';
+  }
+  loadProducts.hidden = items.length <= visibleCount;
 }
+
+loadProducts.addEventListener("click", () => {
+  const firstNewIndex = visibleCount;
+  visibleCount += pageSize;
+  render({ append: true });
+  catalog.children[firstNewIndex]?.querySelector("[data-gallery]").focus();
+});
 
 
 const dialog = document.querySelector("#photoDialog");
@@ -346,6 +365,7 @@ catalog.addEventListener("click", event => {
 });
 function selectCategory(value) {
   category = value;
+  visibleCount = pageSize;
   document.querySelector("#browse-title").textContent = value === "All" ? "All products" : value;
   document.querySelectorAll(".filter").forEach(button => {
     const selected = button.dataset.filter === category;
@@ -362,7 +382,10 @@ document.querySelectorAll("[data-category-link]").forEach(link =>
     document.querySelector("#search").value = "";
     selectCategory(link.dataset.categoryLink);
   }));
-document.querySelector("#search").addEventListener("input", render);
+document.querySelector("#search").addEventListener("input", () => {
+  visibleCount = pageSize;
+  render();
+});
 const count = document.querySelector("#cartCount");
 function updateBasketCount() {
   const quantity = getBasket().reduce((sum, line) => sum + line.quantity, 0);

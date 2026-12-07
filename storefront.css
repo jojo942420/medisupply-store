@@ -283,3 +283,7 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 370px) { .grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.load-products { display: block; margin: 1.25rem auto 0; padding: .7rem 1rem; border: 1px solid currentColor; border-radius: .55rem; background: #fff; color: #17594e; cursor: pointer; font-weight: 700; }
+.load-products[hidden] { display: none; }
+.load-products:hover { background: #edf4ef; }
