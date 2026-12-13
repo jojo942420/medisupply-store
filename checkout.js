@@ -12,9 +12,11 @@ dek450CatalogReady.then(() => {
   let sending = false;
 
   if (!basket.length && fallback && fallback.stock !== false) {
-    basket = [{id:fallback.id, quantity:1}];
-    saveBasket(basket);
-    history.replaceState(null, "", location.pathname);
+    const requestedQuantity = Number(new URLSearchParams(location.search).get("quantity") || 1);
+    const quantity = Number.isInteger(requestedQuantity) && requestedQuantity >= 1 && requestedQuantity <= basketLimit
+      ? requestedQuantity : 1;
+    basket = [{id:fallback.id, quantity}];
+    if (saveBasket(basket)) history.replaceState(null, "", location.pathname);
   }
 
   function progress(current) {
@@ -29,10 +31,10 @@ dek450CatalogReady.then(() => {
 
   function hideReview() {
     if (sending) return;
-    pendingOrder = null;
     review.hidden = true;
-    form.hidden = false;
+    form.hidden = !basket.length;
     byId("sendStatus").textContent = "";
+    byId("sendHelp").hidden = true;
     progress("details");
   }
 
@@ -49,11 +51,13 @@ dek450CatalogReady.then(() => {
   }
 
   function renderBasketSummary() {
-    const count = basket.reduce((sum, item) => sum + item.quantity, 0);
+    const count = basketQuantity(basket);
     byId("basketCount").textContent = count + (count === 1 ? " item" : " items");
     byId("basketCount").hidden = !count;
     byId("emptyBasket").hidden = count > 0;
     byId("basketNote").hidden = !count;
+    byId("basketSubtotal").hidden = !count;
+    byId("basketSubtotal").textContent = basketSubtotalText(basket, productIndex);
     byId("reviewButton").disabled = !count;
   }
 
@@ -72,6 +76,9 @@ dek450CatalogReady.then(() => {
       const name = document.createElement("strong");
       name.textContent = product.name;
       info.append(name);
+      const price = document.createElement("p");
+      price.textContent = productPrice(product);
+      info.append(price);
       if (product.category === "Biomedical equipment") {
         const lead = document.createElement("p");
         lead.className = "line-timing";
@@ -84,11 +91,12 @@ dek450CatalogReady.then(() => {
       const control = document.createElement("div");
       control.className = "quantity";
       const quantity = document.createElement("input");
-      Object.assign(quantity, {type:"number", inputMode:"numeric", min:1, max:999, step:1, value:item.quantity, required:true});
+      Object.assign(quantity, {type:"number", inputMode:"numeric", min:1, max:basketLimit, step:1, value:item.quantity, required:true});
       quantity.setAttribute("aria-label", "Quantity for " + product.name);
       function quantityButton(label, icon, delta) {
         const button = document.createElement("button");
         button.type = "button";
+        button.dataset.button = "icon";
         button.setAttribute("aria-label", label + " for " + product.name);
         button.append(createIcon(icon));
         button.addEventListener("click", () => setQuantity(item.quantity + delta));
@@ -101,16 +109,16 @@ dek450CatalogReady.then(() => {
       function updateLine() {
         quantity.value = item.quantity;
         minus.disabled = item.quantity <= 1;
-        plus.disabled = item.quantity >= 999;
+        plus.disabled = item.quantity >= basketLimit;
       }
       function setQuantity(value) {
         if (sending) return;
-        if (!Number.isInteger(value) || value < 1 || value > 999) {
+        if (!Number.isInteger(value) || value < 1 || value > basketLimit) {
           updateLine();
-          byId("basketStatus").textContent = "Enter a quantity from 1 to 999.";
+          byId("basketStatus").textContent = "Enter a quantity from 1 to " + basketLimit + ".";
           return;
         }
-        if (value === item.quantity) return;
+        if (value === item.quantity) { updateLine(); return; }
         item.quantity = value;
         saveBasket(basket);
         hideReview();
@@ -122,6 +130,7 @@ dek450CatalogReady.then(() => {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "remove";
+      remove.dataset.button = "tertiary";
       remove.append(createIcon("trash"), "Remove");
       remove.setAttribute("aria-label", "Remove " + product.name);
       remove.addEventListener("click", () => {
@@ -157,6 +166,7 @@ dek450CatalogReady.then(() => {
     const detailList = byId("reviewDetails");
     detailList.replaceChildren();
     const rows = [
+      ["Basket", basket.map(item => item.quantity + " × " + productIndex.get(item.id).name).join("\n")],
       ["Contact", [customer.name, customer.email, customer.company].filter(Boolean).join("\n")],
       ["WhatsApp", customer.phone],
       [delivery ? "Delivery address" : "Pickup location", delivery
@@ -177,7 +187,8 @@ dek450CatalogReady.then(() => {
   }
 
   const phone = form.elements.namedItem("phone");
-  function validatePhone() {
+  const phoneError = byId("phoneError");
+  function validatePhone(showError = false) {
     const value = phone.value.trim();
     const digits = value.replace(/\D/g, "");
     const valid = /^\+?[\d ()-]+$/.test(value) && (
@@ -185,9 +196,21 @@ dek450CatalogReady.then(() => {
       (value.startsWith("+") && /^[1-9]\d{7,14}$/.test(digits))
     );
     phone.setCustomValidity(!value || valid ? "" : "Enter a Ghana WhatsApp number or include + and the country code.");
+    if (showError || !phoneError.hidden) {
+      phoneError.textContent = phone.validationMessage;
+      phoneError.hidden = phone.validity.valid;
+      if (phone.validity.valid) phone.removeAttribute("aria-invalid");
+      else phone.setAttribute("aria-invalid", "true");
+    }
   }
-  phone.addEventListener("input", validatePhone);
-  form.addEventListener("input", hideReview);
+  phone.addEventListener("input", () => validatePhone());
+  phone.addEventListener("blur", () => validatePhone(Boolean(phone.value)));
+  phone.addEventListener("invalid", () => validatePhone(true));
+  for (const field of form.querySelectorAll("input[required]:not([type=radio], [type=checkbox], [type=tel])")) {
+    field.addEventListener("input", () => {
+      field.setCustomValidity(field.value && !field.value.trim() ? "Enter a value for this field." : "");
+    });
+  }
   for (const option of form.elements.method) option.addEventListener("change", syncDelivery);
   byId("editOrder").addEventListener("click", () => {
     hideReview();
@@ -195,7 +218,7 @@ dek450CatalogReady.then(() => {
   });
   form.addEventListener("submit", event => {
     event.preventDefault();
-    validatePhone();
+    validatePhone(true);
     if (!basket.length || !form.reportValidity()) return;
 
     const data = new FormData(form);
@@ -220,10 +243,13 @@ dek450CatalogReady.then(() => {
     const payload = pendingOrder.payload;
     sending = true;
     send.disabled = true;
+    send.setAttribute("aria-busy", "true");
+    byId("sendOrderLabel").textContent = "Sending request…";
     byId("editOrder").disabled = true;
     form.inert = true;
     lines.inert = true;
     byId("sendStatus").textContent = "Sending your request…";
+    byId("sendHelp").hidden = true;
     try {
       const response = await fetch(dek450Service + "/api/order-requests", {
         method: "POST",
@@ -232,7 +258,7 @@ dek450CatalogReady.then(() => {
         signal: AbortSignal.timeout(25000)
       });
       const result = await response.json();
-      if (!response.ok || result.id !== payload.id) throw Error(result.error || "Could not verify receipt.");
+      if (!response.ok || result.id !== payload.id) throw Error("We couldn’t confirm receipt of your request. Try again or contact sales.");
       saveBasket([]);
       form.reset();
       basket = [];
@@ -247,9 +273,15 @@ dek450CatalogReady.then(() => {
       byId("orderReference").textContent = "Reference: " + result.id;
       byId("confirmedWhatsApp").textContent = payload.customer.phone;
       const invoice = byId("invoiceLink");
-      invoice.hidden = !result.invoiceUrl;
-      if (result.invoiceUrl) invoice.href = result.invoiceUrl;
-      byId("invoiceStatus").textContent = result.invoiceUrl
+      let invoiceUrl;
+      if (typeof result.invoiceUrl === "string" && result.invoiceUrl.trim()) {
+        try { invoiceUrl = new URL(result.invoiceUrl, location.href); } catch { /* The request receipt remains available. */ }
+      }
+      const hasInvoice = invoiceUrl?.protocol === "https:";
+      invoice.hidden = !hasInvoice;
+      if (hasInvoice) invoice.href = invoiceUrl.href;
+      byId("receiptStore").dataset.button = hasInvoice ? "secondary" : "primary";
+      byId("invoiceStatus").textContent = hasInvoice
         ? "Your pro forma invoice is ready to view."
         : "Sales will confirm your invoice when they reach out.";
       byId("orderSent").hidden = false;
@@ -257,10 +289,13 @@ dek450CatalogReady.then(() => {
     } catch (issue) {
       byId("sendStatus").textContent = issue.name === "TypeError" || issue.name === "TimeoutError"
         ? "We couldn’t confirm receipt. Tap Send order request again to check, or contact sales."
-        : issue.message;
+        : "We couldn’t confirm receipt of your request. Try again or contact sales.";
+      byId("sendHelp").hidden = false;
     } finally {
       sending = false;
       send.disabled = false;
+      send.removeAttribute("aria-busy");
+      byId("sendOrderLabel").textContent = "Send order request";
       byId("editOrder").disabled = false;
       form.inert = false;
       lines.inert = false;
@@ -270,4 +305,5 @@ dek450CatalogReady.then(() => {
   syncDelivery();
   byId("basketLoading").hidden = true;
   renderOrder();
+  form.hidden = !basket.length;
 });

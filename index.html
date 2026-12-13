@@ -67,100 +67,113 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store-theme.css?v=open-layout-1">
-<link rel="stylesheet" href="storefront.css?v=catalog-page-1">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
-<link rel="stylesheet" href="guides.css?v=1">
+<link rel="stylesheet" href="refresh.css?v=1">
+<link rel="stylesheet" href="shop.css?v=1">
+<link rel="stylesheet" href="actions.css?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/brand/pk-green-logo.png">
 </head>
-
 <body>
-<a class="skip" href="#catalog">Skip to supplies</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="nav wrap">
-    <a class="brand" href="#" aria-label="PK GREEN SUPPLY VENTURE home">
+    <a class="brand" href="./" aria-label="PK Green Supply Venture home">
+      <img src="assets/brand/pk-green-logo.png" width="42" height="42" alt="">
       <span class="wordmark">PK GREEN <span>SUPPLY VENTURE</span></span>
     </a>
     <nav class="navlinks" aria-label="Main navigation">
-      <a href="#catalog" data-category-link="All">Store supplies</a>
-      <a href="#catalog" data-category-link="Biomedical equipment">Equipment</a>
-      <a href="#catalog" data-category-link="Laboratory test kits">Laboratory</a>
+      <a href="#catalog" data-category-link="All">Shop</a>
+      <a href="#pickup">Pickup</a>
       <a href="#contact">Contact</a>
+      <a href="request-a-quote.html">Request a quote</a>
     </nav>
     <div class="navright">
-      <a class="quick-contact" href="https://wa.me/233533805134" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0533805134">
-        <span class="chat-icon" aria-hidden="true"></span> WhatsApp
-      </a>
-      <a class="cart" id="cart" href="checkout.html" aria-label="Basket, 0 items">
-        <img src="assets/brand/checkout-shopping-cart-small.webp" width="42" height="42" alt="">
-        <span id="cartCount" aria-hidden="true">0</span>
+      <a class="cart-trigger" id="cart" href="checkout.html">
+        <img src="assets/brand/checkout-shopping-cart-small.webp" width="25" height="25" alt="">
+        Basket <span id="cartCount" class="cart-count">0</span>
       </a>
     </div>
   </div>
 </header>
-<main>
-  <div class="hero-frame wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Medical supplies for clinics and labs</h1>
-        <p>Shop clinical disposables, diagnostic test kits and biomedical equipment. Our sales team can confirm stock and prepare a quote.</p>
-        <div class="actions">
-          <a class="btn" href="#catalog" data-category-link="All">Store supplies</a>
-          <a class="text-link sales-agent-link" href="#contact">
-            <!-- Support portrait footage by Mikhail Nilov on Pexels, video 7682758. -->
-            <picture class="sales-agent-avatar" aria-hidden="true">
-              <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="assets/brand/sales-support-motion.webp">
-              <img src="assets/brand/sales-support-poster.webp" width="96" height="96" alt="" decoding="async">
-            </picture>
-            <span>Speak with sales</span>
-          </a>
-        </div>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Medical supplies for clinics, labs and home</h1>
+      <p>Browse clinical disposables, diagnostic test kits and biomedical equipment. Send your basket to sales for a quote and stock confirmation.</p>
+      <div class="actions">
+        <a class="shop-button" href="#catalog" data-category-link="All">Shop supplies <span aria-hidden="true">→</span></a>
+        <a class="shop-button secondary" href="request-a-quote.html">Request a quote</a>
       </div>
-      <figure class="hero-photo">
-        <img src="assets/brand/laboratory-hero.webp" alt="Gloved laboratory worker with a flask beside a microscope" fetchpriority="high">
-      </figure>
-    </section>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/brand/laboratory-hero.webp" alt="Gloved laboratory worker with a flask beside a microscope" width="1440" height="961" fetchpriority="high">
+    </figure>
+  </section>
+  <div class="wrap search-band">
+    <form action="#catalog" id="searchForm" class="search-form" role="search" aria-label="Product catalog">
+      <label for="search">Find a product</label>
+      <div class="search-control">
+        <input id="search" name="q" type="search" placeholder="Search by product, brand or model" enterkeyhint="search" aria-controls="products">
+        <button class="shop-button" type="submit">Search</button>
+      </div>
+    </form>
+    <a class="pickup-shortcut" href="#pickup">
+      <img src="assets/brand/pickup-pin.png" width="42" height="42" alt="">
+      <span><strong>Pickup in Klagon, Tema</strong><small>Address and directions</small></span>
+      <span aria-hidden="true">→</span>
+    </a>
   </div>
-  <nav class="wrap guide-links" aria-label="Supply categories and buying guide">
-    <a href="medical-supplies.html">Medical supplies</a>
-    <a href="clinical-disposables.html">Clinical disposables</a>
-    <a href="laboratory-equipment.html">Laboratory equipment</a>
-    <a href="medical-supply-buying-guide.html">Buying guide</a>
-    <a href="products/index.html">Product directory</a>
+  <nav class="wrap departments" aria-label="Shop by category">
+    <a href="?category=Medical%20supplies#catalog" data-category-link="Medical supplies">
+      <img src="assets/products/digital-blood-pressure-monitor-view-2.webp" width="64" height="64" alt="" decoding="async">
+      <span>Medical supplies</span><span aria-hidden="true">→</span>
+    </a>
+    <a href="?category=Disposables#catalog" data-category-link="Disposables">
+      <img src="assets/products/examination-gloves-nitrile-view-1.webp" width="64" height="64" alt="" decoding="async">
+      <span>Clinical disposables</span><span aria-hidden="true">→</span>
+    </a>
+    <a href="?category=Laboratory%20test%20kits#catalog" data-category-link="Laboratory test kits">
+      <img src="assets/products/urinalysis-reagent-strips-10-parameter-view-1.webp" width="64" height="64" alt="" decoding="async">
+      <span>Laboratory test kits</span><span aria-hidden="true">→</span>
+    </a>
+    <a href="?category=Biomedical%20equipment#catalog" data-category-link="Biomedical equipment">
+      <img src="assets/products/urit-5160-hematology-analyzer-view-1.webp" width="64" height="64" alt="" decoding="async">
+      <span>Biomedical equipment</span><span aria-hidden="true">→</span>
+    </a>
   </nav>
   <section class="shop wrap" id="catalog" aria-labelledby="catalog-title">
     <div class="shop-heading">
-      <h2 id="catalog-title">Store supplies</h2>
-      <img class="store-photo" src="assets/products/urit-5160-hematology-analyzer-view-1.webp" width="298" height="300" alt="" loading="lazy" decoding="async">
-      <label class="search-field" for="search">
-        <span class="search-label">Search supplies</span>
-        <span class="search-control">
-          <input id="search" class="search" type="search" placeholder="Product name, brand or model">
-        </span>
-      </label>
+      <div><h2 id="catalog-title" tabindex="-1">Shop medical supplies</h2><p>Review product details, build your basket and request a quote.</p></div>
+      <a href="medical-supply-buying-guide.html">Buying guide <span aria-hidden="true">→</span></a>
     </div>
     <div class="catalog-layout">
       <nav class="category-nav" aria-labelledby="categories-heading">
         <h3 id="categories-heading">Categories</h3>
         <div class="filters" role="group" aria-label="Product categories">
-          <button type="button" class="filter active" data-filter="All" aria-pressed="true">All products</button>
-          <button type="button" class="filter" data-filter="Medical supplies" aria-pressed="false">Medical supplies</button>
-          <button type="button" class="filter" data-filter="Disposables" aria-pressed="false">Disposables</button>
-          <button type="button" class="filter" data-filter="Biomedical equipment" aria-pressed="false">Biomedical equipment</button>
-          <button type="button" class="filter" data-filter="Ultrasound supplies" aria-pressed="false">Ultrasound supplies</button>
-          <button type="button" class="filter" data-filter="Laboratory test kits" aria-pressed="false">Laboratory test kits</button>
-          <button type="button" class="filter" data-filter="Microscopes" aria-pressed="false">Microscopes</button>
-          <button type="button" class="filter" data-filter="Other products" aria-pressed="false">Other products</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="All" aria-pressed="true">All products</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Medical supplies" aria-pressed="false">Medical supplies</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Disposables" aria-pressed="false">Clinical disposables</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Biomedical equipment" aria-pressed="false">Biomedical equipment</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Ultrasound supplies" aria-pressed="false">Ultrasound supplies</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Laboratory test kits" aria-pressed="false">Laboratory test kits</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Microscopes" aria-pressed="false">Microscopes</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Other products" aria-pressed="false">Other products</button>
         </div>
       </nav>
       <div class="catalog-main">
         <div class="browse-results">
-          <h3 id="browse-title">All products</h3>
-          <p id="resultCount" role="status"></p>
+          <div><h3 id="browse-title">All products</h3><p id="resultCount" role="status"></p></div>
+          <div class="catalog-controls">
+            <label><span>Availability</span>
+              <select id="availability"><option value="all">All items</option><option value="request">Can request</option><option value="stock" hidden disabled>In stock</option></select>
+            </label>
+            <label><span>Sort by</span>
+              <select id="sort"><option value="default">Catalog order</option><option value="name">Name A–Z</option><option value="price" hidden disabled>Price low to high</option></select>
+            </label>
+          </div>
         </div>
-        <div id="cartNotice" class="cart-notice" role="status"></div>
-        <p><a href="request-a-quote.html">Request a quote for your clinic or laboratory</a></p>
+        <noscript><p><a href="products/index.html">Browse the product directory</a> or <a href="request-a-quote.html">request a quote</a>.</p></noscript>
         <div class="grid" id="products"></div>
-        <button class="load-products" id="loadProducts" type="button" aria-controls="products" hidden>Show more products</button>
+        <button class="shop-button secondary load-products" id="loadProducts" type="button" aria-controls="products" hidden>Show more products</button>
       </div>
     </div>
   </section>
@@ -169,7 +182,7 @@
       <h2 id="contact-title">Talk to sales</h2>
       <p class="sales-intro">Get a quote, check stock or ask about bulk orders.</p>
       <a class="whatsapp-action" href="https://wa.me/233533805134" target="_blank" rel="noopener noreferrer">
-        <span class="chat-icon" aria-hidden="true"></span>
+        <span class="chat-icon"><img src="assets/brand/sales-whatsapp.png" width="32" height="32" alt=""></span>
         <span>WhatsApp</span>
         <strong>053 380 5134</strong>
       </a>
@@ -183,16 +196,16 @@
     </div>
     <section class="contact-location" id="pickup" aria-labelledby="pickup-title">
       <div class="pickup-heading">
-        <span class="pickup-icon" aria-hidden="true"></span>
+        <span class="pickup-icon"><img src="assets/brand/pickup-pin.png" width="40" height="40" alt=""></span>
         <div>
-          <h3 id="pickup-title">Pickup address</h3>
+          <h3 id="pickup-title">Pickup in Klagon, Tema</h3>
           <address><strong>CB69 Cowpea Street</strong><br>NDC Junction, Klagon, Lashibi, Tema</address>
         </div>
       </div>
-      <figure class="pickup-map">
+      <details class="pickup-map"><summary>Preview area map</summary><figure>
         <iframe title="Map of the Cowpea Street pickup area in Klagon" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0614%2C5.6600%2C-0.0478%2C5.6705&amp;layer=mapnik" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <figcaption>Cowpea Street area map</figcaption>
-      </figure>
+      </figure></details>
       <div class="map-links">
         <a href="https://www.openstreetmap.org/#map=16/5.66525/-0.05460" target="_blank" rel="noopener noreferrer">Open area map</a>
         <a href="https://wa.me/233533805134?text=Hello%20PK%20GREEN%20SUPPLY%20VENTURE%2C%20please%20share%20the%20exact%20pickup%20pin%20for%20CB69%20Cowpea%20Street%20in%20Klagon." target="_blank" rel="noopener noreferrer">Ask for the exact pin on WhatsApp</a>
@@ -200,22 +213,35 @@
     </section>
   </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap foot">
-    <span>© <span id="year"></span> PK GREEN SUPPLY VENTURE</span>
-    <span>Contact sales for quotes and availability.</span>
-  </div>
-</footer>
-
+<footer class="site-footer"><div class="wrap foot">
+  <span>PK Green Supply Venture</span>
+  <nav aria-label="Store information">
+    <a href="products/index.html">Product directory</a>
+    <a href="medical-supplies.html">Medical supplies guide</a>
+    <a href="clinical-disposables.html">Clinical disposables guide</a>
+    <a href="laboratory-equipment.html">Laboratory equipment guide</a>
+  </nav>
+</div></footer>
+<p class="cart-notice" id="cartNotice" role="status"></p>
+<dialog id="cartDialog" class="basket-dialog" aria-labelledby="cartTitle">
+  <header><h2 id="cartTitle">Your basket</h2><button type="button" data-button="icon" data-close aria-label="Close basket" title="Close basket" autofocus><span aria-hidden="true">×</span></button></header>
+  <div id="cartLines" class="basket-lines"></div>
+  <p id="basketTotal" class="basket-total" hidden></p>
+  <p id="basketMessage" role="status"></p>
+  <footer class="button-actions end stack">
+    <button type="button" class="shop-button secondary" data-close>Continue shopping</button>
+    <a class="shop-button" id="checkoutLink" href="checkout.html" hidden>Continue to checkout</a>
+  </footer>
+</dialog>
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoTitle">
   <header>
     <h2 id="photoTitle"></h2>
-    <button class="close-button" id="photoClose" type="button" aria-label="Close photo gallery" title="Close photo gallery" autofocus>
+    <button class="close-button" data-button="icon" id="photoClose" type="button" aria-label="Close photo gallery" title="Close photo gallery" autofocus>
       <span aria-hidden="true">&times;</span>
     </button>
   </header>
   <div class="dialog-image"><img id="photoLarge" alt=""><span id="photoError" hidden>Photo unavailable</span></div>
-  <footer><button id="photoPrevious" type="button">Previous</button><span class="dialog-caption" id="photoCaption" aria-live="polite"></span><button id="photoNext" type="button">Next</button></footer>
+  <footer><button id="photoPrevious" type="button" data-button="secondary" aria-label="Previous photo">Previous</button><span class="dialog-caption" id="photoCaption" aria-live="polite"></span><button id="photoNext" type="button" data-button="secondary" aria-label="Next photo">Next</button></footer>
   <div class="dialog-links">
     <a id="photoOriginal" target="_blank" rel="noopener noreferrer">Open photo in new tab</a>
     <a id="photoSource" target="_blank" rel="noopener noreferrer" hidden>Photo source</a>
@@ -223,236 +249,7 @@
 </dialog>
 <script src="catalog.js?v=quote-only-1"></script>
 <script src="product-media.js?v=1"></script>
-<script src="basket.js"></script>
-<script>const publishedProductIds = new Set(products.map(product => product.id));</script>
+<script src="basket.js?v=3"></script>
 <script src="store-service.js?v=1"></script>
-<script>
-let category="All";
-
-const pageSize = 18;
-let visibleCount = pageSize;
-
-const catalog = document.querySelector("#products");
-const loadProducts = document.querySelector("#loadProducts");
-const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-}[character]));
-
-
-function renderPhotoGallery(product, name) {
-  const first = product.photos[0];
-  const hasViews = product.photos.length > 1;
-  const thumbnails = hasViews ? product.photos.map((photo, index) =>
-    '<button type="button" data-photo="' + index + '" title="' + escapeHtml(photo.label) +
-    '" aria-label="' + escapeHtml(photo.label) + '" aria-pressed="' + (index === 0) +
-    '"><img src="' + escapeHtml(productPhotoUrl(photo.src)) + '" alt="" loading="lazy" decoding="async">' +
-    '<span class="thumb-unavailable" aria-hidden="true" hidden>–</span></button>'
-  ).join("") : "";
-  return '<div class="gallery-stage' + (hasViews ? ' has-views' : '') +
-    '"><button type="button" class="gallery-open" data-gallery aria-label="Open photo gallery for ' +
-    name + '"><img src="' + escapeHtml(productPhotoUrl(first.src)) + '" alt="' + name + ' — ' + escapeHtml(first.label) +
-    '" loading="lazy" decoding="async"><span class="photo-unavailable" hidden>Photo unavailable</span></button>' +
-    (hasViews ? '<div class="gallery-thumbs" role="group" aria-label="Photo views for ' + name + '">' + thumbnails + '</div>' : '') +
-    '</div>';
-}
-
-const priceFormatter = new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS" });
-
-function productCard(product, index) {
-  const name = escapeHtml(product.name);
-  const productTitle = publishedProductIds.has(product.id)
-    ? '<a href="products/' + encodeURIComponent(product.id) + '.html">' + name + '</a>'
-    : name;
-  const price = Number.isFinite(product.price)
-    ? '<p class="product-price"><data value="' + product.price + '">' + priceFormatter.formatToParts(product.price)
-        .map(({ type, value }) => type === "currency" ? '<span class="price-currency">' + value + '</span> ' : value)
-        .join("") + '</data></p>'
-    : '<p class="quote-price">Price on request</p>';
-  const availability = product.stock === true ? "In stock" : product.stock === false ? "Out of stock" : "Confirm availability";
-  const action = '<button class="add" type="button" ' + (product.stock === false ? 'disabled ' : '') +
-    'aria-label="Add ' + name + ' to request" data-add>Add to request</button>';
-  return '<article class="card" data-product="' + index + '" data-view="0">' + renderPhotoGallery(product, name) +
-    '<div class="body"><span class="card-category">' + escapeHtml(product.category) + '</span><h3>' + productTitle + '</h3><p class="brand-model">' + escapeHtml(product.brand) + ' · ' +
-    escapeHtml(product.model) + '</p><p>' + escapeHtml(product.description) +
-    '</p><details class="product-specs"><summary><span class="specs-icon" aria-hidden="true"></span>Specifications</summary><p>' + escapeHtml(product.specification) +
-    '</p>' + (product.specificationSource ? '<p><a href="' + escapeHtml(product.specificationSource) +
-      '" target="_blank" rel="noopener noreferrer">Product specifications source</a></p>' : '') +
-    '</details><div class="card-footer"><div class="card-summary">' + price + '<div class="stock ' + (product.stock === true ? "in" : product.stock === false ? "out" : "") +
-    '"><span class="dot" aria-hidden="true"></span>' + availability +
-    '</div></div>' + action + '</div></div></article>';
-}
-
-function render({ append = false } = {}) {
-  const query = document.querySelector("#search").value.trim().toLowerCase();
-  const items = products.map((product, index) => ({product, index})).filter(({product}) =>
-    (category === "All" || product.category === category) &&
-    [product.name, product.description, product.category, product.brand, product.model, product.specification]
-      .join(" ").toLowerCase().includes(query));
-  document.querySelector("#resultCount").textContent = items.length + (items.length === 1 ? " product" : " products");
-  const firstIndex = append ? catalog.children.length : 0;
-  const cards = items.slice(firstIndex, visibleCount).map(({product, index}) => productCard(product, index)).join("");
-  if (append) {
-    catalog.insertAdjacentHTML("beforeend", cards);
-  } else {
-    catalog.innerHTML = cards || '<div class="empty">No products match your search. Try another term or category.</div>';
-  }
-  loadProducts.hidden = items.length <= visibleCount;
-}
-
-loadProducts.addEventListener("click", () => {
-  const firstNewIndex = visibleCount;
-  visibleCount += pageSize;
-  render({ append: true });
-  catalog.children[firstNewIndex]?.querySelector("[data-gallery]").focus();
-});
-
-
-const dialog = document.querySelector("#photoDialog");
-const largePhoto = document.querySelector("#photoLarge");
-const photoError = document.querySelector("#photoError");
-const sourceLink = document.querySelector("#photoSource");
-let galleryProduct;
-let galleryIndex = 0;
-
-function showPhoto(image, error, photo, name) {
-  image.hidden = false;
-  error.hidden = true;
-  image.alt = name + " — " + photo.label;
-  image.src = productPhotoUrl(photo.src);
-  if (image.complete && image.naturalWidth === 0 && image.currentSrc === image.src) {
-    image.hidden = true;
-    error.hidden = false;
-  }
-}
-
-function updateDialog() {
-  const views = galleryProduct.photos;
-  const photo = views[galleryIndex];
-  showPhoto(largePhoto, photoError, photo, galleryProduct.name);
-  document.querySelector("#photoTitle").textContent = galleryProduct.name;
-  document.querySelector("#photoCaption").textContent = views.length > 1
-    ? photo.label + " · " + (galleryIndex + 1) + " of " + views.length
-    : photo.label;
-  document.querySelector("#photoPrevious").hidden = views.length < 2;
-  document.querySelector("#photoNext").hidden = views.length < 2;
-  document.querySelector("#photoOriginal").href = productPhotoUrl(photo.src);
-  sourceLink.hidden = !photo.source;
-  if (photo.source) sourceLink.href = photo.source;
-}
-
-function moveGallery(step) {
-  const count = galleryProduct.photos.length;
-  if (count < 2) return;
-  galleryIndex = (galleryIndex + step + count) % count;
-  updateDialog();
-}
-
-document.querySelector("#photoClose").addEventListener("click", () => dialog.close());
-document.querySelector("#photoPrevious").addEventListener("click", () => moveGallery(-1));
-document.querySelector("#photoNext").addEventListener("click", () => moveGallery(1));
-dialog.addEventListener("keydown", event => {
-  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-    event.preventDefault();
-    moveGallery(event.key === "ArrowLeft" ? -1 : 1);
-  }
-});
-largePhoto.addEventListener("error", () => {
-  largePhoto.hidden = true;
-  photoError.hidden = false;
-});
-
-catalog.addEventListener("error", event => {
-  if (event.target.matches(".gallery-open img, .gallery-thumbs img")) {
-    event.target.hidden = true;
-    event.target.nextElementSibling.hidden = false;
-  }
-}, true);
-
-catalog.addEventListener("click", event => {
-  const control = event.target.closest("[data-photo], [data-gallery]");
-  if (!control) return;
-  const card = control.closest("[data-product]");
-  const product = products[Number(card.dataset.product)];
-  if (control.hasAttribute("data-gallery")) {
-    galleryProduct = product;
-    galleryIndex = Number(card.dataset.view);
-    updateDialog();
-    dialog.showModal();
-    return;
-  }
-  const position = Number(control.dataset.photo);
-  const photo = product.photos[position];
-  card.dataset.view = position;
-  const image = card.querySelector(".gallery-open img");
-  showPhoto(image, image.nextElementSibling, photo, product.name);
-  card.querySelectorAll("[data-photo]").forEach(button =>
-    button.setAttribute("aria-pressed", String(button === control)));
-});
-function selectCategory(value) {
-  category = value;
-  visibleCount = pageSize;
-  document.querySelector("#browse-title").textContent = value === "All" ? "All products" : value;
-  document.querySelectorAll(".filter").forEach(button => {
-    const selected = button.dataset.filter === category;
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-  render();
-}
-
-document.querySelectorAll(".filter").forEach(button =>
-  button.addEventListener("click", () => selectCategory(button.dataset.filter)));
-document.querySelectorAll("[data-category-link]").forEach(link =>
-  link.addEventListener("click", () => {
-    document.querySelector("#search").value = "";
-    selectCategory(link.dataset.categoryLink);
-  }));
-document.querySelector("#search").addEventListener("input", () => {
-  visibleCount = pageSize;
-  render();
-});
-const count = document.querySelector("#cartCount");
-function updateBasketCount() {
-  const quantity = getBasket().reduce((sum, line) => sum + line.quantity, 0);
-  count.textContent = quantity;
-  document.querySelector("#cart").setAttribute("aria-label", "Basket, " + quantity + (quantity === 1 ? " item" : " items"));
-}
-updateBasketCount();
-window.addEventListener("pageshow", updateBasketCount);
-catalog.addEventListener("click", event => {
-  const button = event.target.closest("[data-add]:not(:disabled)");
-  if (!button) return;
-  const product = products[Number(button.closest("[data-product]").dataset.product)];
-  const basket = getBasket();
-  const line = basket.find(entry => entry.id === product.id);
-  const notice = document.querySelector("#cartNotice");
-  if (line?.quantity >= 999) {
-    notice.textContent = "Maximum quantity for this item reached.";
-    return;
-  }
-  if (line) line.quantity++;
-  else basket.push({id: product.id, quantity: 1});
-  if (!saveBasket(basket)) {
-    location.href = "checkout.html?" + new URLSearchParams({item:product.id});
-    return;
-  }
-  updateBasketCount();
-  notice.replaceChildren(document.createTextNode(product.name + " added. "));
-  const checkoutLink = document.createElement("a");
-  checkoutLink.href = "checkout.html";
-  checkoutLink.textContent = "Open checkout";
-  notice.append(checkoutLink);
-  const oldText = button.textContent;
-  button.textContent = "Added";
-  window.setTimeout(() => { button.textContent = oldText; }, 900);
-});
-document.querySelector("#year").textContent = new Date().getFullYear();
-const requestedCategory = new URLSearchParams(location.search).get("category");
-const categoryNames = Array.from(document.querySelectorAll(".filter"), button => button.dataset.filter);
-selectCategory(categoryNames.includes(requestedCategory) ? requestedCategory : "All");
-dek450CatalogReady.then(loaded => {
-  if (!loaded) return;
-  updateBasketCount();
-  render();
-});
-</script></body></html>
+<script src="shop.js?v=2"></script>
+</body></html>

@@ -15,15 +15,30 @@
   <meta property="og:url" content="https://pkgreene.com/products/index.html">
   <meta property="og:image" content="https://pkgreene.com/assets/brand/laboratory-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../product-pages.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="../refresh.css?v=1">
+  <link rel="stylesheet" href="../product-pages.css?v=2">
 </head>
 <body>
-  <header><nav class="wrap" aria-label="Main navigation">
-    <a href="../">PK Green Supply Venture</a>
-    <a href="index.html">All products</a>
-  </nav></header>
-  <main class="wrap">
-    <h1>Product catalogue</h1>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="nav wrap">
+    <a class="brand" href="../" aria-label="PK Green Supply Venture home">
+      <img src="../assets/brand/pk-green-logo.png" width="42" height="42" alt="">
+      <span class="wordmark">PK GREEN <span>SUPPLY VENTURE</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="../#catalog">Shop</a><a href="../#pickup">Pickup</a><a href="../#contact">Contact</a>
+    </nav>
+    <div class="navright"><a class="cart-trigger" href="../checkout.html" id="detailCart">
+      <img src="../assets/brand/checkout-shopping-cart-small.webp" width="25" height="25" alt=""> Basket
+      <span class="cart-count" id="detailCartCount" hidden></span>
+    </a></div>
+  </div></header>
+  <main class="wrap details-main" id="main">
+    <h1>Product directory</h1>
+    <p><a href="../#catalog">Search and filter the store catalog</a></p>
     <div class="groups">
       <section><h2>Biomedical equipment</h2><ul>
           <li><a href="autoclave-18-l.html">Autoclave · 18 L</a></li>
@@ -150,5 +165,15 @@
       </ul></section>
     </div>
   </main>
+  <footer class="site-footer"><div class="foot wrap">
+    <span>PK Green Supply Venture</span><nav aria-label="Store information">
+      <a href="../#pickup">Pickup location</a><a href="../request-a-quote.html">Request a quote</a>
+    </nav>
+  </div></footer>
+  <script src="../catalog.js?v=quote-only-1"></script>
+  <script src="../product-media.js?v=1"></script>
+  <script src="../basket.js?v=2"></script>
+  <script src="../store-service.js?v=1"></script>
+  <script src="../product-detail.js?v=1"></script>
 </body>
 </html>
