@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  --navy: #15352b;
+  --ink: #233b32;
+  --muted: #52665d;
+  --blue: #205945;
+  --blue-dark: #174834;
+  --blue-light: #edf5ef;
+  --paper: #f7f8f4;
+  --white: #fff;
+  --line: #d9e3da;
+  --input-line: #869b8e;
+  --focus: #28634d;
+  --font: "Instrument Sans", system-ui, sans-serif;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--font); }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--blue-dark); text-underline-offset: .22em; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { color: var(--navy); line-height: 1.12; overflow-wrap: anywhere; }
+h1, h2 { letter-spacing: -.045em; }
+.wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: absolute; z-index: 5; top: 10px; left: 10px; padding: 10px 16px; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.masthead, .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.nav, .topbar { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 76px; }
+.brand { flex: none; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 9px; }
+.wordmark { color: var(--navy); font-size: 1.15rem; line-height: 1; font-weight: 750; letter-spacing: -.04em; white-space: nowrap; }
+.wordmark span { display: block; margin-top: 5px; color: var(--muted); font-size: .57em; font-weight: 700; letter-spacing: .13em; }
+.navlinks, .navright { display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); }
+.navlinks a, .navright a { min-height: 44px; display: inline-flex; align-items: center; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.navlinks a:hover, .navright a:hover { text-decoration: underline; }
+.button, .shop-button, .cart-trigger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 9px 15px; border: 1px solid transparent; border-radius: 10px;
+  font-weight: 700; text-decoration: none; text-align: center;
+}
+.shop-button { color: #fff; background: var(--blue); }
+.shop-button:hover { background: var(--blue-dark); }
+.shop-button.secondary, .cart-trigger { color: var(--blue-dark); background: white; border-color: var(--line); }
+.shop-button.secondary:hover, .cart-trigger:hover { background: var(--blue-light); }
+.shop-button:disabled { color: var(--muted); background: #eef1ed; border-color: var(--line); }
+.cart-trigger { white-space: nowrap; }
+.cart-trigger img { width: 25px; height: 25px; object-fit: contain; }
+.cart-count { font-size: .74rem; font-variant-numeric: tabular-nums; background: var(--blue-light); border-radius: 999px; min-width: 22px; padding: 1px 6px; text-align: center; }
+.site-footer { margin-top: 45px; border-top: 1px solid var(--line); background: #edf2ea; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 22px; color: var(--muted); font-size: .88rem; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.notice { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .nav, .topbar { gap: 8px 14px; min-height: 64px; }
+  .nav { flex-wrap: wrap; padding-block: 8px 4px; }
+  .navlinks { order: 3; flex-basis: 100%; gap: 6px 17px; flex-wrap: wrap; }
+  .navlinks a { min-height: 38px; font-size: .84rem; }
+  .navright { margin-left: auto; }
+  .brand img { width: 34px; height: 34px; }
+  .wordmark { font-size: 1rem; }
+}
