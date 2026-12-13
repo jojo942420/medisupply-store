@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap");
+
+:root {
+  color-scheme: light;
+  --pk-font: Inter, system-ui, sans-serif;
+  --pk-ink: #1b2922;
+  --pk-muted: #526258;
+  --pk-green: #155447;
+  --pk-green-dark: #103c34;
+  --pk-wash: #eaf2ec;
+  --pk-canvas: #f6f7f3;
+  --pk-white: #fff;
+  --pk-border: #dce5dd;
+  --pk-field: #78897d;
+  --pk-focus: #286957;
+  --pk-danger: #96352f;
+  --pk-radius: 9px;
+  --pk-panel: 16px;
+}
+
+.add-icon {
+  position: relative;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.add-icon::before, .add-icon::after {
+  position: absolute;
+  inset: 6px 1px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.add-icon::after { transform: rotate(90deg); }

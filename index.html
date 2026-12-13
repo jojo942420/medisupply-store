@@ -66,11 +66,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store-theme.css?v=open-layout-1">
-<link rel="stylesheet" href="storefront.css?v=catalog-page-1">
+<link rel="stylesheet" href="store-theme.css?v=store-polish-1">
+<link rel="stylesheet" href="storefront.css?v=store-polish-1">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
-<link rel="stylesheet" href="guides.css?v=1">
+<link rel="stylesheet" href="guides.css?v=store-polish-1">
 </head>
 
 <body>
@@ -90,7 +89,7 @@
       <a class="quick-contact" href="https://wa.me/233533805134" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0533805134">
         <span class="chat-icon" aria-hidden="true"></span> WhatsApp
       </a>
-      <a class="cart" id="cart" href="checkout.html" aria-label="Basket, 0 items">
+      <a class="cart" id="cart" href="checkout.html" aria-label="Review request basket, 0 items">
         <img src="assets/brand/checkout-shopping-cart-small.webp" width="42" height="42" alt="">
         <span id="cartCount" aria-hidden="true">0</span>
       </a>
@@ -108,7 +107,6 @@
           <a class="text-link sales-agent-link" href="#contact">
             <!-- Support portrait footage by Mikhail Nilov on Pexels, video 7682758. -->
             <picture class="sales-agent-avatar" aria-hidden="true">
-              <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="assets/brand/sales-support-motion.webp">
               <img src="assets/brand/sales-support-poster.webp" width="96" height="96" alt="" decoding="async">
             </picture>
             <span>Speak with sales</span>
@@ -120,23 +118,23 @@
       </figure>
     </section>
   </div>
-  <nav class="wrap guide-links" aria-label="Supply categories and buying guide">
-    <a href="medical-supplies.html">Medical supplies</a>
-    <a href="clinical-disposables.html">Clinical disposables</a>
-    <a href="laboratory-equipment.html">Laboratory equipment</a>
-    <a href="medical-supply-buying-guide.html">Buying guide</a>
-    <a href="products/index.html">Product directory</a>
-  </nav>
   <section class="shop wrap" id="catalog" aria-labelledby="catalog-title">
     <div class="shop-heading">
-      <h2 id="catalog-title">Store supplies</h2>
-      <img class="store-photo" src="assets/products/urit-5160-hematology-analyzer-view-1.webp" width="298" height="300" alt="" loading="lazy" decoding="async">
-      <label class="search-field" for="search">
-        <span class="search-label">Search supplies</span>
-        <span class="search-control">
-          <input id="search" class="search" type="search" placeholder="Product name, brand or model">
-        </span>
-      </label>
+      <div class="shop-intro">
+        <h2 id="catalog-title">Store supplies</h2>
+        <p>Add products to your request, then review quantities and send it to sales.</p>
+      </div>
+      <div class="catalog-tools">
+        <label class="search-field" for="search">
+          <span class="search-label">Search supplies</span>
+          <span class="search-control">
+            <input id="search" class="search" type="search" placeholder="Product name, brand or model">
+          </span>
+        </label>
+        <button class="control-button" id="openControls" type="button" aria-haspopup="dialog" aria-controls="catalogControls">
+          <span class="control-icon" aria-hidden="true"></span> Control
+        </button>
+      </div>
     </div>
     <div class="catalog-layout">
       <nav class="category-nav" aria-labelledby="categories-heading">
@@ -155,15 +153,22 @@
       <div class="catalog-main">
         <div class="browse-results">
           <h3 id="browse-title">All products</h3>
-          <p id="resultCount" role="status"></p>
+          <p class="browse-count"><span id="sortSummary"></span><span id="resultCount" role="status"></span></p>
         </div>
         <div id="cartNotice" class="cart-notice" role="status"></div>
-        <p><a href="request-a-quote.html">Request a quote for your clinic or laboratory</a></p>
+        <p class="bulk-quote"><a href="request-a-quote.html">Bulk or custom quote</a></p>
         <div class="grid" id="products"></div>
         <button class="load-products" id="loadProducts" type="button" aria-controls="products" hidden>Show more products</button>
       </div>
     </div>
   </section>
+  <nav class="wrap guide-links" aria-label="Supply categories and buying guide">
+    <a href="medical-supplies.html">Medical supplies</a>
+    <a href="clinical-disposables.html">Clinical disposables</a>
+    <a href="laboratory-equipment.html">Laboratory equipment</a>
+    <a href="medical-supply-buying-guide.html">Buying guide</a>
+    <a href="products/index.html">Product directory</a>
+  </nav>
   <section class="contact-panel wrap" id="contact" aria-labelledby="contact-title">
     <div class="sales-card">
       <h2 id="contact-title">Talk to sales</h2>
@@ -207,6 +212,28 @@
   </div>
 </footer>
 
+<dialog id="catalogControls" class="control-dialog" aria-labelledby="controlsTitle" aria-describedby="controlsDescription">
+  <form id="controlForm">
+    <header>
+      <h2 id="controlsTitle">Storefront controls</h2>
+      <button class="close-button" id="closeControls" type="button" aria-label="Close storefront controls"><span aria-hidden="true">&times;</span></button>
+    </header>
+    <p id="controlsDescription">Choose a product category and sort order.</p>
+    <label for="controlCategory">Category</label>
+    <select id="controlCategory" autofocus></select>
+    <label for="controlSort">Sort by</label>
+    <select id="controlSort">
+      <option value="catalogue">Catalogue order</option>
+      <option value="name-asc">Product name, A to Z</option>
+      <option value="name-desc">Product name, Z to A</option>
+    </select>
+    <div class="control-actions">
+      <button class="control-button" id="resetControls" type="button">Reset</button>
+      <button class="btn" type="submit">Apply controls</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoTitle">
   <header>
     <h2 id="photoTitle"></h2>
@@ -223,17 +250,21 @@
 </dialog>
 <script src="catalog.js?v=quote-only-1"></script>
 <script src="product-media.js?v=1"></script>
-<script src="basket.js"></script>
+<script src="basket.js?v=store-polish-1"></script>
 <script>const publishedProductIds = new Set(products.map(product => product.id));</script>
 <script src="store-service.js?v=1"></script>
 <script>
-let category="All";
+let category = "All";
+let sortOrder = "catalogue";
 
 const pageSize = 18;
 let visibleCount = pageSize;
 
 const catalog = document.querySelector("#products");
 const loadProducts = document.querySelector("#loadProducts");
+const search = document.querySelector("#search");
+const filters = Array.from(document.querySelectorAll(".filter"));
+const nameOrder = new Intl.Collator("en-GH", { numeric: true, sensitivity: "base" });
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[character]));
@@ -269,8 +300,10 @@ function productCard(product, index) {
         .join("") + '</data></p>'
     : '<p class="quote-price">Price on request</p>';
   const availability = product.stock === true ? "In stock" : product.stock === false ? "Out of stock" : "Confirm availability";
-  const action = '<button class="add" type="button" ' + (product.stock === false ? 'disabled ' : '') +
-    'aria-label="Add ' + name + ' to request" data-add>Add to request</button>';
+  const action = product.stock === false
+    ? '<button class="add" type="button" disabled>Out of stock</button>'
+    : '<button class="add" type="button" aria-label="Add Request for ' + name +
+      '" data-add><span class="add-icon" aria-hidden="true"></span><span data-add-label>Add Request</span></button>';
   return '<article class="card" data-product="' + index + '" data-view="0">' + renderPhotoGallery(product, name) +
     '<div class="body"><span class="card-category">' + escapeHtml(product.category) + '</span><h3>' + productTitle + '</h3><p class="brand-model">' + escapeHtml(product.brand) + ' · ' +
     escapeHtml(product.model) + '</p><p>' + escapeHtml(product.description) +
@@ -283,18 +316,23 @@ function productCard(product, index) {
 }
 
 function render({ append = false } = {}) {
-  const query = document.querySelector("#search").value.trim().toLowerCase();
+  const query = search.value.trim().toLowerCase();
   const items = products.map((product, index) => ({product, index})).filter(({product}) =>
     (category === "All" || product.category === category) &&
     [product.name, product.description, product.category, product.brand, product.model, product.specification]
       .join(" ").toLowerCase().includes(query));
+  if (sortOrder !== "catalogue") {
+    const direction = sortOrder === "name-asc" ? 1 : -1;
+    items.sort((first, second) => direction * nameOrder.compare(first.product.name, second.product.name));
+  }
   document.querySelector("#resultCount").textContent = items.length + (items.length === 1 ? " product" : " products");
+  document.querySelector("#sortSummary").textContent = { catalogue: "", "name-asc": "Name A to Z", "name-desc": "Name Z to A" }[sortOrder];
   const firstIndex = append ? catalog.children.length : 0;
   const cards = items.slice(firstIndex, visibleCount).map(({product, index}) => productCard(product, index)).join("");
   if (append) {
     catalog.insertAdjacentHTML("beforeend", cards);
   } else {
-    catalog.innerHTML = cards || '<div class="empty">No products match your search. Try another term or category.</div>';
+    catalog.innerHTML = cards || '<div class="empty"><p>No products match your search and category.</p><button class="control-button" type="button" data-clear-search>Clear search and category</button></div>';
   }
   loadProducts.hidden = items.length <= visibleCount;
 }
@@ -392,7 +430,7 @@ function selectCategory(value) {
   category = value;
   visibleCount = pageSize;
   document.querySelector("#browse-title").textContent = value === "All" ? "All products" : value;
-  document.querySelectorAll(".filter").forEach(button => {
+  filters.forEach(button => {
     const selected = button.dataset.filter === category;
     button.classList.toggle("active", selected);
     button.setAttribute("aria-pressed", String(selected));
@@ -400,22 +438,51 @@ function selectCategory(value) {
   render();
 }
 
-document.querySelectorAll(".filter").forEach(button =>
+filters.forEach(button =>
   button.addEventListener("click", () => selectCategory(button.dataset.filter)));
 document.querySelectorAll("[data-category-link]").forEach(link =>
   link.addEventListener("click", () => {
-    document.querySelector("#search").value = "";
+    search.value = "";
     selectCategory(link.dataset.categoryLink);
   }));
-document.querySelector("#search").addEventListener("input", () => {
+search.addEventListener("input", () => {
   visibleCount = pageSize;
   render();
 });
+catalog.addEventListener("click", event => {
+  if (!event.target.closest("[data-clear-search]")) return;
+  search.value = "";
+  selectCategory("All");
+  search.focus();
+});
+
+const controls = document.querySelector("#catalogControls");
+const openControls = document.querySelector("#openControls");
+const controlCategory = document.querySelector("#controlCategory");
+const controlSort = document.querySelector("#controlSort");
+for (const filter of filters) controlCategory.add(new Option(filter.textContent, filter.dataset.filter));
+openControls.addEventListener("click", () => {
+  controlCategory.value = category;
+  controlSort.value = sortOrder;
+  controls.showModal();
+});
+document.querySelector("#closeControls").addEventListener("click", () => controls.close());
+document.querySelector("#resetControls").addEventListener("click", () => {
+  controlCategory.value = "All";
+  controlSort.value = "catalogue";
+});
+document.querySelector("#controlForm").addEventListener("submit", event => {
+  event.preventDefault();
+  sortOrder = controlSort.value;
+  selectCategory(controlCategory.value);
+  controls.close();
+});
+
 const count = document.querySelector("#cartCount");
 function updateBasketCount() {
   const quantity = getBasket().reduce((sum, line) => sum + line.quantity, 0);
   count.textContent = quantity;
-  document.querySelector("#cart").setAttribute("aria-label", "Basket, " + quantity + (quantity === 1 ? " item" : " items"));
+  document.querySelector("#cart").setAttribute("aria-label", "Review request basket, " + quantity + (quantity === 1 ? " item" : " items"));
 }
 updateBasketCount();
 window.addEventListener("pageshow", updateBasketCount);
@@ -423,16 +490,13 @@ catalog.addEventListener("click", event => {
   const button = event.target.closest("[data-add]:not(:disabled)");
   if (!button) return;
   const product = products[Number(button.closest("[data-product]").dataset.product)];
-  const basket = getBasket();
-  const line = basket.find(entry => entry.id === product.id);
+  const result = addBasketProduct(product.id);
   const notice = document.querySelector("#cartNotice");
-  if (line?.quantity >= 999) {
+  if (result === "full") {
     notice.textContent = "Maximum quantity for this item reached.";
     return;
   }
-  if (line) line.quantity++;
-  else basket.push({id: product.id, quantity: 1});
-  if (!saveBasket(basket)) {
+  if (result === "storage-unavailable") {
     location.href = "checkout.html?" + new URLSearchParams({item:product.id});
     return;
   }
@@ -440,15 +504,15 @@ catalog.addEventListener("click", event => {
   notice.replaceChildren(document.createTextNode(product.name + " added. "));
   const checkoutLink = document.createElement("a");
   checkoutLink.href = "checkout.html";
-  checkoutLink.textContent = "Open checkout";
+  checkoutLink.textContent = "Review request";
   notice.append(checkoutLink);
-  const oldText = button.textContent;
-  button.textContent = "Added";
-  window.setTimeout(() => { button.textContent = oldText; }, 900);
+  const label = button.querySelector("[data-add-label]");
+  label.textContent = "Added";
+  window.setTimeout(() => { label.textContent = "Add Request"; }, 1100);
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
 const requestedCategory = new URLSearchParams(location.search).get("category");
-const categoryNames = Array.from(document.querySelectorAll(".filter"), button => button.dataset.filter);
+const categoryNames = filters.map(button => button.dataset.filter);
 selectCategory(categoryNames.includes(requestedCategory) ? requestedCategory : "All");
 dek450CatalogReady.then(loaded => {
   if (!loaded) return;

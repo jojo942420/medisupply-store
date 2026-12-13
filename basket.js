@@ -23,3 +23,12 @@ function saveBasket(basket) {
     return false;
   }
 }
+
+function addBasketProduct(id) {
+  const basket = getBasket();
+  const line = basket.find(entry => entry.id === id);
+  if (line?.quantity >= 999) return "full";
+  if (line) line.quantity++;
+  else basket.push({id, quantity: 1});
+  return saveBasket(basket) ? "added" : "storage-unavailable";
+}

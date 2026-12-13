@@ -1,17 +1,18 @@
+@import url("design-tokens.css?v=1");
+
 :root {
-  color-scheme: light;
-  --navy: #172b46;
-  --ink: #202d3d;
-  --muted: #536071;
-  --blue: #214db2;
-  --blue-dark: #173d96;
-  --blue-light: #edf3fc;
-  --paper: #f8f7f3;
-  --white: #fff;
-  --line: #dce1e6;
-  --input-line: #aebac8;
-  --focus: #315ec9;
-  --font: "Instrument Sans", system-ui, sans-serif;
+  --navy: var(--pk-ink);
+  --ink: var(--pk-ink);
+  --muted: var(--pk-muted);
+  --blue: var(--pk-green);
+  --blue-dark: var(--pk-green-dark);
+  --blue-light: var(--pk-wash);
+  --paper: var(--pk-canvas);
+  --white: var(--pk-white);
+  --line: var(--pk-border);
+  --input-line: var(--pk-field);
+  --focus: var(--pk-focus);
+  --font: var(--pk-font);
 }
 
 * { box-sizing: border-box; }
@@ -24,8 +25,8 @@ a { color: inherit; text-underline-offset: .22em; }
 .masthead, .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
 .nav, .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; flex: none; align-items: center; text-decoration: none; gap: 12px; }
-.brand::before { content: ""; width: 4px; height: 33px; background: var(--blue); }
-.wordmark { color: var(--navy); font-size: 1.2rem; font-weight: 700; line-height: 1.04; letter-spacing: -.055em; white-space: nowrap; }
+.brand::before { content: ""; width: 36px; height: 36px; flex: none; border-radius: 7px; background: var(--pk-green) url("assets/brand/pk-green-logo.png") center / cover no-repeat; }
+.wordmark { color: var(--navy); font-size: 1.2rem; font-weight: 700; line-height: 1.04; letter-spacing: -.035em; white-space: nowrap; }
 .wordmark span { display: block; margin-top: 5px; color: var(--muted); font-size: .58em; font-weight: 650; letter-spacing: .16em; }
 
 @media (max-width: 900px) { .wrap { width: calc(100% - 44px); } }
@@ -33,6 +34,6 @@ a { color: inherit; text-underline-offset: .22em; }
   .wrap { width: calc(100% - 32px); }
   .nav, .topbar { min-height: 64px; gap: 12px; }
   .brand { gap: 8px; }
-  .brand::before { height: 28px; width: 3px; }
+  .brand::before { height: 32px; width: 32px; }
   .wordmark { font-size: 1.04rem; }
 }

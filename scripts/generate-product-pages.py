@@ -60,6 +60,8 @@ def document(path, title, description, body, image=""):
     brand = escape(BRAND)
     image = image or "assets/brand/laboratory-hero.webp"
     social_image = f'\n  <meta property="og:image" content="{ORIGIN}/{escape(image)}">'
+    stylesheet = "../product-pages.css" if PHARMACY else "../product-pages.css?v=store-polish-1"
+    brand_class = "" if PHARMACY else ' class="product-brand"'
     return f'''<!doctype html>
 <html lang="en-GH">
 <head>
@@ -76,11 +78,11 @@ def document(path, title, description, body, image=""):
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:url" content="{canonical}">{social_image}
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../product-pages.css">
+  <link rel="stylesheet" href="{stylesheet}">
 </head>
 <body>
   <header><nav class="wrap" aria-label="Main navigation">
-    <a href="../">{brand}</a>
+    <a href="../"{brand_class}>{brand}</a>
     <a href="index.html">All products</a>
   </nav></header>
   <main class="wrap">
@@ -100,6 +102,7 @@ def product_page(item):
         if image else ""
     )
     details = ""
+    request_feedback = ""
     if PHARMACY:
         local = "Klagon, Tema and Tamale"
         action = '<a class="action" href="tel:+233502113175">Call to check availability</a>'
@@ -112,8 +115,18 @@ def product_page(item):
         ref = " · ".join(v for v in (item["brand"], item["model"]) if v and not v.endswith("to confirm"))
         message = f"Hello PK Green Supply Venture. Please confirm pricing and availability for {item['name']}"
         message += f" ({ref})." if ref else "."
-        action = f'<a class="action" href="https://wa.me/233533805134?text={quote(message)}">Request a quote on WhatsApp</a>'
+        action = (f'<button class="action" type="button" data-add-request="{escape(item["id"])}" hidden>'
+                  '<span class="add-icon" aria-hidden="true"></span><span>Add Request</span></button>')
+        action += f' <a class="action secondary" href="https://wa.me/233533805134?text={quote(message)}">Quote on WhatsApp</a>'
         action += ' <a href="tel:+233502113175">Call sales</a>'
+        request_feedback = (
+            '\n        <div class="product-feedback"><p id="requestStatus" role="status"></p>'
+            '<a class="request-link" href="../checkout.html" id="reviewRequest" hidden>Review request</a></div>\n'
+            '        <script defer src="../catalog.js?v=quote-only-1"></script>\n'
+            '        <script defer src="../basket.js?v=store-polish-1"></script>\n'
+            '        <script defer src="../store-service.js?v=1"></script>\n'
+            '        <script defer src="../product-request.js?v=1"></script>'
+        )
         if ref:
             details += f'<p><strong>Brand and model:</strong> {escape(ref)}</p>'
         if item["specification"]:
@@ -129,7 +142,7 @@ def product_page(item):
         <p>{description}</p>
         {details}
         <p>{note}</p>
-        <div class="actions">{action}</div>
+        <div class="actions">{action}</div>{request_feedback}
       </div>
       {photo}
     </article>'''
