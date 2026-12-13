@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PK Green Supply Venture | Digital Business Card</title>
+    <meta name="theme-color" content="#123c31" />
+    <link rel="canonical" href="https://pkgreene.com/business-card.html" />
+    <style>
+
+
+
+:root {
+  font-family: system-ui, sans-serif;
+  background: #edf3ef;
+  color: #193c30;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 24px 12px;
+}
+.card {
+  max-width: 540px;
+  margin: auto;
+  background: white;
+  border: 1px solid #dbe7de;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 45px #183e3012;
+}
+header {
+  background:
+    radial-gradient(ellipse at 100% 0%, #306d50, transparent 70%), #123c31;
+  color: white;
+  padding: 30px 26px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  color: #183f2e;
+  background: #d9f0b5;
+  font-weight: 800;
+  font-size: 22px;
+}
+.brand b {
+  display: block;
+  font-size: 24px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+.brand small {
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: #d7e9cc;
+}
+.kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #c9e8b0;
+}
+h1 {
+  font-size: clamp(30px, 8vw, 43px);
+  line-height: 1.08;
+  letter-spacing: -1.4px;
+  font-weight: 750;
+  margin: 12px 0;
+}
+header p:not(.kicker) {
+  color: #d7e9de;
+  line-height: 1.6;
+  font-size: 15px;
+}
+section {
+  padding: 22px 24px;
+  border-bottom: 1px solid #e8efe9;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn {
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 12px;
+  background: #edf5ef;
+  border: 1px solid #cbded0;
+  color: #21583b;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary {
+  background: #1b6844;
+  border-color: #1b6844;
+  color: white;
+  grid-column: 1/-1;
+}
+.full,
+#status {
+  grid-column: 1/-1;
+}
+.btn:hover {
+  filter: brightness(0.95);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #a87920;
+  outline-offset: 3px;
+}
+#status {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#status:empty {
+  display: none;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+section p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #486154;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.tags span {
+  background: #edf5eb;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.item {
+  display: grid;
+  gap: 5px;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #edf2ef;
+}
+.item:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+.item small {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+  color: #526e60;
+  font-weight: 700;
+}
+.item a {
+  color: #17633e;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.item strong {
+  font-size: 14px;
+}
+footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #456254;
+  background: #f4f7f3;
+  letter-spacing: 1px;
+}
+@media (max-width: 380px) {
+  body {
+    padding: 8px;
+  }
+  header,
+  section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <div class="brand">
+          <img src="https://pkgreene.com/assets/brand/pk-green-logo.png" alt="PK Green Supply Venture official logo" width="72" height="72" style="flex-shrink:0;object-fit:contain;background:#fff;border-radius:14px;padding:5px;" />
+          <div><b>PK GREEN</b><small>SUPPLY VENTURE</small></div>
+        </div>
+        <p class="kicker">MEDICAL SUPPLIES · GHANA</p>
+        <h1>PK Green<br />Supply Venture</h1>
+        <p>Medical supplies, clinical disposables and biomedical equipment.</p>
+      </header>
+      <section class="actions" aria-label="Contact actions">
+        <a class="btn primary" href="https://pkgreene.com/request-a-quote.html"
+          >Request a quote ↗</a
+        >
+        <a class="btn" href="https://pkgreene.com/#catalog"
+          >Browse catalogue ↗</a
+        >
+        <a class="btn" href="https://wa.me/233533805134">WhatsApp</a>
+        <a class="btn" href="tel:+233502113175">Call sales</a>
+        <a
+          class="btn"
+          href="./pk-green-contact.vcf"
+          download="PK-Green-contact.vcf"
+          >Save contact</a
+        >
+        <button class="btn full" id="share">Share business card</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2>Products &amp; services</h2>
+        <p>
+          Request quotations for medical supplies for your clinic, hospital or
+          laboratory. Contact sales to confirm stock and arrange pickup.
+        </p>
+        <div class="tags">
+          <span>Medical supplies</span><span>Clinical disposables</span
+          ><span>Biomedical equipment</span><span>Laboratory test kits</span
+          ><span>Laboratory equipment</span>
+        </div>
+      </section>
+      <section>
+        <h2>Contact us</h2>
+        <div class="item">
+          <small>Sales telephone</small
+          ><a href="tel:+233502113175">+233 50 211 3175</a
+          ><a href="tel:+233248442602">+233 24 844 2602</a>
+        </div>
+        <div class="item">
+          <small>WhatsApp</small
+          ><a href="https://wa.me/233533805134">+233 53 380 5134</a>
+        </div>
+        <div class="item">
+          <small>Website</small><a href="https://pkgreene.com/">pkgreene.com</a>
+        </div>
+      </section>
+      <section>
+        <h2>Pickup location</h2>
+        <div class="item">
+          <small>Tema, Ghana</small
+          ><strong
+            >CB69 Cowpea Street, NDC Junction, Klagon, Lashibi, Tema</strong
+          ><a
+            href="https://www.google.com/maps/search/?api=1&amp;query=CB69%20Cowpea%20Street%20NDC%20Junction%20Klagon%20Lashibi%20Tema%20Ghana"
+            >Search address on Maps ↗</a
+          ><a
+            href="https://wa.me/233533805134?text=Hello%20PK%20Green%2C%20please%20share%20your%20exact%20pickup%20pin."
+            >Ask for exact pickup pin ↗</a
+          >
+        </div>
+      </section>
+      <footer>PK GREEN SUPPLY VENTURE · GHANA</footer>
+    </main>
+    <script>
+const share = document.getElementById('share');
+const status = document.getElementById('status');
+share?.addEventListener('click', async () => {
+  if (!status) return;
+  const url = location.href;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'PK Green Supply Venture', url });
+      status.textContent = 'Sharing complete.';
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Business card link copied.';
+    } else {
+      status.textContent = 'Copy this link: ' + url;
+    }
+  } catch (error) {
+    status.textContent =
+      error instanceof DOMException && error.name === 'AbortError'
+        ? 'Sharing cancelled.'
+        : 'Copy this link: ' + url;
+  }
+});
+
+    </script>
+  </body>
+</html>
