@@ -3,6 +3,25 @@
 const basketKey = "dek450-basket-v1";
 const basketLimit = 999;
 const currency = new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS" });
+const addFeedback = new WeakMap();
+
+function showBasketSuccess(button) {
+  const previous = addFeedback.get(button) || {
+    label: button.textContent,
+    name: button.getAttribute("aria-label")
+  };
+  clearTimeout(previous.timer);
+  button.textContent = "Added to basket";
+  if (previous.name) button.setAttribute("aria-label", previous.name.replace("Add to basket", "Added to basket"));
+  button.dataset.feedback = "success";
+  previous.timer = setTimeout(() => {
+    button.textContent = previous.label;
+    if (previous.name) button.setAttribute("aria-label", previous.name);
+    delete button.dataset.feedback;
+    addFeedback.delete(button);
+  }, 1500);
+  addFeedback.set(button, previous);
+}
 
 function hasPrice(product) {
   return Number.isFinite(product.price) && product.price >= 0;

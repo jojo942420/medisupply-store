@@ -96,6 +96,7 @@ dek450CatalogReady.then(() => {
       function quantityButton(label, icon, delta) {
         const button = document.createElement("button");
         button.type = "button";
+        button.dataset.button = "icon";
         button.setAttribute("aria-label", label + " for " + product.name);
         button.append(createIcon(icon));
         button.addEventListener("click", () => setQuantity(item.quantity + delta));
@@ -129,6 +130,7 @@ dek450CatalogReady.then(() => {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "remove";
+      remove.dataset.button = "tertiary";
       remove.append(createIcon("trash"), "Remove");
       remove.setAttribute("aria-label", "Remove " + product.name);
       remove.addEventListener("click", () => {
@@ -241,6 +243,8 @@ dek450CatalogReady.then(() => {
     const payload = pendingOrder.payload;
     sending = true;
     send.disabled = true;
+    send.setAttribute("aria-busy", "true");
+    byId("sendOrderLabel").textContent = "Sending request…";
     byId("editOrder").disabled = true;
     form.inert = true;
     lines.inert = true;
@@ -276,6 +280,7 @@ dek450CatalogReady.then(() => {
       const hasInvoice = invoiceUrl?.protocol === "https:";
       invoice.hidden = !hasInvoice;
       if (hasInvoice) invoice.href = invoiceUrl.href;
+      byId("receiptStore").dataset.button = hasInvoice ? "secondary" : "primary";
       byId("invoiceStatus").textContent = hasInvoice
         ? "Your pro forma invoice is ready to view."
         : "Sales will confirm your invoice when they reach out.";
@@ -289,6 +294,8 @@ dek450CatalogReady.then(() => {
     } finally {
       sending = false;
       send.disabled = false;
+      send.removeAttribute("aria-busy");
+      byId("sendOrderLabel").textContent = "Send order request";
       byId("editOrder").disabled = false;
       form.inert = false;
       lines.inert = false;

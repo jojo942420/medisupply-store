@@ -1,3 +1,5 @@
+@import url("actions.css?v=1");
+
 .guide-links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.2rem; border-block:1px solid var(--line); padding-block:13px; }
 .guide-links a, .guide-header-links a { color:var(--navy); text-underline-offset:3px; font-size:.9rem; font-weight:650; }
 .guide-links a:hover, .guide-header-links a:hover { text-decoration:underline; }

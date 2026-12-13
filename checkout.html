@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="refresh.css?v=1">
-  <link rel="stylesheet" href="checkout.css?v=refresh-1">
+  <link rel="stylesheet" href="checkout.css?v=refresh-2">
+  <link rel="stylesheet" href="actions.css?v=1">
 </head>
 <body>
 <a class="skip" href="#checkout-main">Skip to checkout</a>
@@ -35,7 +36,7 @@
       <img src="assets/brand/pk-green-logo.png" width="42" height="42" alt="">
       <span class="wordmark">PK GREEN <span>SUPPLY VENTURE</span></span>
     </a>
-    <a class="nav-link" href="index.html#catalog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-back"></use></svg><span>Back to store</span></a>
+    <a class="nav-link" data-button="tertiary" href="index.html#catalog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-back"></use></svg><span>Back to store</span></a>
   </nav>
 </header>
 <main class="wrap checkout" id="checkout-main">
@@ -117,7 +118,7 @@
         </fieldset>
 
         <div class="form-actions">
-          <button type="submit" class="button primary" id="reviewButton" disabled>Review order <svg class="icon" aria-hidden="true" focusable="false"><use href="#co-arrow"></use></svg></button>
+          <button type="submit" data-button="primary" id="reviewButton" disabled>Review order <svg class="icon" aria-hidden="true" focusable="false"><use href="#co-arrow"></use></svg></button>
           <p class="hint">Payment and delivery are arranged with sales.</p>
         </div>
       </form>
@@ -127,9 +128,9 @@
         <p class="review-intro">Check the items in your basket, your WhatsApp number and your fulfilment details before sending.</p>
         <dl class="review-details" id="reviewDetails"></dl>
         <p class="hint">Sales will confirm the total before arranging payment.</p>
-        <button class="text-button" id="editOrder" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-back"></use></svg> Edit order details</button>
-        <div class="review-actions">
-          <button class="button primary" id="sendOrder" type="button">Send order request <svg class="icon" aria-hidden="true" focusable="false"><use href="#co-arrow"></use></svg></button>
+        <div class="review-actions button-actions stack">
+          <button data-button="secondary" id="editOrder" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-back"></use></svg> Edit order details</button>
+          <button data-button="primary" id="sendOrder" type="button"><span id="sendOrderLabel">Send order request</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-arrow"></use></svg></button>
         </div>
         <p class="status" id="sendStatus" role="status"></p>
         <p id="sendHelp" hidden><a href="https://wa.me/233533805134">Contact sales on WhatsApp</a></p>
@@ -141,9 +142,9 @@
         <p>Sales will contact you on WhatsApp at <strong id="confirmedWhatsApp"></strong> to confirm pricing, availability and fulfilment.</p>
         <p id="invoiceStatus" class="invoice-status" role="status"></p>
         <p id="orderReference" class="reference"></p>
-        <div class="review-actions">
-          <a class="button primary" id="invoiceLink" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-note"></use></svg> View pro forma invoice</a>
-          <a class="button secondary" href="index.html#catalog">Back to store <svg class="icon" aria-hidden="true" focusable="false"><use href="#co-arrow"></use></svg></a>
+        <div class="review-actions button-actions stack">
+          <a data-button="primary" id="invoiceLink" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#co-note"></use></svg> View pro forma invoice</a>
+          <a data-button="secondary" id="receiptStore" href="index.html#catalog">Back to store <svg class="icon" aria-hidden="true" focusable="false"><use href="#co-arrow"></use></svg></a>
         </div>
       </section>
     </div>
@@ -159,8 +160,8 @@
 </footer>
 <script src="catalog.js?v=quote-only-1"></script>
 <script src="product-media.js?v=1"></script>
-<script src="basket.js?v=2"></script>
+<script src="basket.js?v=3"></script>
 <script src="store-service.js?v=1"></script>
-<script src="checkout.js?v=refresh-1"></script>
+<script src="checkout.js?v=refresh-2"></script>
 </body>
 </html>

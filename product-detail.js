@@ -47,6 +47,7 @@ function setupDetail() {
     if (images.length > 1) images.forEach((image, index) => {
       const button = document.createElement("button");
       button.type = "button";
+      button.dataset.button = "toggle";
       button.setAttribute("aria-label", "Photo " + (index + 1) + (image.label ? ", " + image.label : ""));
       const preview = document.createElement("img");
       preview.alt = "";
@@ -99,6 +100,7 @@ function setupDetail() {
       return;
     }
     const view = document.createElement("a");
+    showBasketSuccess(add);
     view.href = "../checkout.html";
     view.textContent = "View basket";
     notice.replaceChildren("Added to your basket. ", view);

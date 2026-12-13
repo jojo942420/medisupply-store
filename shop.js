@@ -52,7 +52,7 @@ function renderCard(product, index) {
     '<div class="card-footer"><div class="card-summary"><p class="price-label">' + escapeHtml(productPrice(product)) + '</p>' +
     '<p class="stock ' + (product.stock === false ? "out" : isLive && product.stock === true ? "in" : "") + '">' +
     statusFor(product) + '</p></div><button class="shop-button" type="button" data-add' +
-    (product.stock === false ? ' disabled' : '') + ' aria-label="Add ' + name + ' to basket">' +
+    (product.stock === false ? ' disabled aria-label="Unavailable, ' : ' aria-label="Add to basket, ') + name + '">' +
     (product.stock === false ? 'Unavailable' : 'Add to basket') + '</button></div></div></article>';
 }
 
@@ -148,6 +148,7 @@ const photoDialog = byId("photoDialog");
 const photoImage = byId("photoLarge");
 let galleryProduct;
 let galleryIndex = 0;
+let galleryTrigger;
 
 function showGalleryPhoto() {
   const count = galleryProduct.photos.length;
@@ -173,6 +174,9 @@ function moveGallery(step) {
 }
 
 byId("photoClose").addEventListener("click", () => photoDialog.close());
+photoDialog.addEventListener("close", () => {
+  (galleryTrigger?.isConnected ? galleryTrigger : byId("catalog-title")).focus();
+});
 byId("photoPrevious").addEventListener("click", () => moveGallery(-1));
 byId("photoNext").addEventListener("click", () => moveGallery(1));
 photoDialog.addEventListener("keydown", event => {
@@ -195,6 +199,7 @@ const cartDialog = byId("cartDialog");
 const cartLines = byId("cartLines");
 const cartNotice = byId("cartNotice");
 let noticeTimer;
+let basketTrigger;
 
 function updateCartCount() {
   const count = basketQuantity();
@@ -210,11 +215,11 @@ function renderBasket() {
     const name = escapeHtml(product.name);
     return '<div class="basket-line" data-item="' + escapeHtml(id) + '"><div><strong>' + name + '</strong><p>' +
       escapeHtml(productPrice(product)) + '</p></div><div class="quantity">' +
-      '<button type="button" data-action="decrease" aria-label="Decrease quantity of ' + name + '"' +
+      '<button type="button" data-button="icon" data-action="decrease" aria-label="Decrease quantity of ' + name + '"' +
       (quantity === 1 ? ' disabled' : '') + '>−</button><span>' + quantity + '</span>' +
-      '<button type="button" data-action="increase" aria-label="Increase quantity of ' + name + '"' +
+      '<button type="button" data-button="icon" data-action="increase" aria-label="Increase quantity of ' + name + '"' +
       (quantity === basketLimit ? ' disabled' : '') + '>+</button></div>' +
-      '<button type="button" class="remove" data-action="remove" aria-label="Remove ' + name + '">Remove</button></div>';
+      '<button type="button" class="remove" data-button="tertiary" data-action="remove" aria-label="Remove ' + name + '">Remove</button></div>';
   }).join("") || '<p>Your basket is empty.</p>';
   byId("checkoutLink").hidden = !basket.length;
   const total = byId("basketTotal");
@@ -223,11 +228,15 @@ function renderBasket() {
   updateCartCount();
 }
 
-function openBasket() {
+function openBasket(trigger = cart) {
+  basketTrigger = trigger;
   renderBasket();
   byId("basketMessage").textContent = "";
   cartDialog.showModal();
 }
+cartDialog.addEventListener("close", () => {
+  (basketTrigger?.isConnected ? basketTrigger : cart).focus();
+});
 
 cart.addEventListener("click", event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -273,12 +282,14 @@ catalog.addEventListener("click", event => {
   const product = products[Number(control.closest("[data-product]").dataset.product)];
   if (control.hasAttribute("data-gallery")) {
     galleryProduct = product;
+    galleryTrigger = control;
     galleryIndex = 0;
     showGalleryPhoto();
     photoDialog.showModal();
     return;
   }
   const result = addBasketItem(product);
+  if (result === "added") showBasketSuccess(control);
   if (result === "storage") {
     location.href = "checkout.html?" + new URLSearchParams({item:product.id});
     return;
@@ -294,7 +305,7 @@ catalog.addEventListener("click", event => {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openBasket();
+      openBasket(link);
     });
     cartNotice.append(link);
   }

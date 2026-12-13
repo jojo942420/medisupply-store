@@ -69,6 +69,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="refresh.css?v=1">
 <link rel="stylesheet" href="shop.css?v=1">
+<link rel="stylesheet" href="actions.css?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/pk-green-logo.png">
 </head>
 <body>
@@ -148,14 +149,14 @@
       <nav class="category-nav" aria-labelledby="categories-heading">
         <h3 id="categories-heading">Categories</h3>
         <div class="filters" role="group" aria-label="Product categories">
-          <button type="button" class="filter" data-filter="All" aria-pressed="true">All products</button>
-          <button type="button" class="filter" data-filter="Medical supplies" aria-pressed="false">Medical supplies</button>
-          <button type="button" class="filter" data-filter="Disposables" aria-pressed="false">Clinical disposables</button>
-          <button type="button" class="filter" data-filter="Biomedical equipment" aria-pressed="false">Biomedical equipment</button>
-          <button type="button" class="filter" data-filter="Ultrasound supplies" aria-pressed="false">Ultrasound supplies</button>
-          <button type="button" class="filter" data-filter="Laboratory test kits" aria-pressed="false">Laboratory test kits</button>
-          <button type="button" class="filter" data-filter="Microscopes" aria-pressed="false">Microscopes</button>
-          <button type="button" class="filter" data-filter="Other products" aria-pressed="false">Other products</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="All" aria-pressed="true">All products</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Medical supplies" aria-pressed="false">Medical supplies</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Disposables" aria-pressed="false">Clinical disposables</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Biomedical equipment" aria-pressed="false">Biomedical equipment</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Ultrasound supplies" aria-pressed="false">Ultrasound supplies</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Laboratory test kits" aria-pressed="false">Laboratory test kits</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Microscopes" aria-pressed="false">Microscopes</button>
+          <button type="button" class="filter" data-button="toggle" data-filter="Other products" aria-pressed="false">Other products</button>
         </div>
       </nav>
       <div class="catalog-main">
@@ -223,11 +224,11 @@
 </div></footer>
 <p class="cart-notice" id="cartNotice" role="status"></p>
 <dialog id="cartDialog" class="basket-dialog" aria-labelledby="cartTitle">
-  <header><h2 id="cartTitle">Your basket</h2><button type="button" data-close aria-label="Close basket" autofocus>×</button></header>
+  <header><h2 id="cartTitle">Your basket</h2><button type="button" data-button="icon" data-close aria-label="Close basket" title="Close basket" autofocus><span aria-hidden="true">×</span></button></header>
   <div id="cartLines" class="basket-lines"></div>
   <p id="basketTotal" class="basket-total" hidden></p>
   <p id="basketMessage" role="status"></p>
-  <footer class="actions">
+  <footer class="button-actions end stack">
     <button type="button" class="shop-button secondary" data-close>Continue shopping</button>
     <a class="shop-button" id="checkoutLink" href="checkout.html" hidden>Continue to checkout</a>
   </footer>
@@ -235,12 +236,12 @@
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoTitle">
   <header>
     <h2 id="photoTitle"></h2>
-    <button class="close-button" id="photoClose" type="button" aria-label="Close photo gallery" title="Close photo gallery" autofocus>
+    <button class="close-button" data-button="icon" id="photoClose" type="button" aria-label="Close photo gallery" title="Close photo gallery" autofocus>
       <span aria-hidden="true">&times;</span>
     </button>
   </header>
   <div class="dialog-image"><img id="photoLarge" alt=""><span id="photoError" hidden>Photo unavailable</span></div>
-  <footer><button id="photoPrevious" type="button">Previous</button><span class="dialog-caption" id="photoCaption" aria-live="polite"></span><button id="photoNext" type="button">Next</button></footer>
+  <footer><button id="photoPrevious" type="button" data-button="secondary" aria-label="Previous photo">Previous</button><span class="dialog-caption" id="photoCaption" aria-live="polite"></span><button id="photoNext" type="button" data-button="secondary" aria-label="Next photo">Next</button></footer>
   <div class="dialog-links">
     <a id="photoOriginal" target="_blank" rel="noopener noreferrer">Open photo in new tab</a>
     <a id="photoSource" target="_blank" rel="noopener noreferrer" hidden>Photo source</a>
@@ -248,7 +249,7 @@
 </dialog>
 <script src="catalog.js?v=quote-only-1"></script>
 <script src="product-media.js?v=1"></script>
-<script src="basket.js?v=2"></script>
+<script src="basket.js?v=3"></script>
 <script src="store-service.js?v=1"></script>
-<script src="shop.js?v=1"></script>
+<script src="shop.js?v=2"></script>
 </body></html>
