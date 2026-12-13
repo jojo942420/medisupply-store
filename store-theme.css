@@ -1,4 +1,4 @@
-@import url("design-tokens.css?v=1");
+@import url("design-tokens.css?v=2");
 
 :root {
   --navy: var(--pk-ink);
