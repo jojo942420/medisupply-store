@@ -1,243 +1,71 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PK Green Supply Venture | Digital Business Card</title>
-    <meta name="theme-color" content="#123c31" />
-    <link rel="canonical" href="https://pkgreene.com/business-card.html" />
-    <style>
-
-
-
-:root {
-  font-family: system-ui, sans-serif;
-  background: #edf3ef;
-  color: #193c30;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  padding: 24px 12px;
-}
-.card {
-  max-width: 540px;
-  margin: auto;
-  background: white;
-  border: 1px solid #dbe7de;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 15px 45px #183e3012;
-}
-header {
-  background:
-    radial-gradient(ellipse at 100% 0%, #306d50, transparent 70%), #123c31;
-  color: white;
-  padding: 30px 26px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-.mark {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 15px;
-  color: #183f2e;
-  background: #d9f0b5;
-  font-weight: 800;
-  font-size: 22px;
-}
-.brand b {
-  display: block;
-  font-size: 24px;
-  letter-spacing: 1px;
-  line-height: 1.2;
-}
-.brand small {
-  letter-spacing: 2px;
-  font-size: 10px;
-  color: #d7e9cc;
-}
-.kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  color: #c9e8b0;
-}
-h1 {
-  font-size: clamp(30px, 8vw, 43px);
-  line-height: 1.08;
-  letter-spacing: -1.4px;
-  font-weight: 750;
-  margin: 12px 0;
-}
-header p:not(.kicker) {
-  color: #d7e9de;
-  line-height: 1.6;
-  font-size: 15px;
-}
-section {
-  padding: 22px 24px;
-  border-bottom: 1px solid #e8efe9;
-}
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.btn {
-  min-height: 48px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-radius: 12px;
-  background: #edf5ef;
-  border: 1px solid #cbded0;
-  color: #21583b;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 9px;
-  text-decoration: none;
-  cursor: pointer;
-}
-.primary {
-  background: #1b6844;
-  border-color: #1b6844;
-  color: white;
-  grid-column: 1/-1;
-}
-.full,
-#status {
-  grid-column: 1/-1;
-}
-.btn:hover {
-  filter: brightness(0.95);
-}
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid #a87920;
-  outline-offset: 3px;
-}
-#status {
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-#status:empty {
-  display: none;
-}
-h2 {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0 0 12px;
-}
-section p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: #486154;
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 14px;
-}
-.tags span {
-  background: #edf5eb;
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.item {
-  display: grid;
-  gap: 5px;
-  padding: 12px 0;
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid #edf2ef;
-}
-.item:last-child {
-  border: none;
-  padding-bottom: 0;
-}
-.item small {
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 11px;
-  color: #526e60;
-  font-weight: 700;
-}
-.item a {
-  color: #17633e;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.item strong {
-  font-size: 14px;
-}
-footer {
-  padding: 20px;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 700;
-  color: #456254;
-  background: #f4f7f3;
-  letter-spacing: 1px;
-}
-@media (max-width: 380px) {
-  body {
-    padding: 8px;
-  }
-  header,
-  section {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-}
-    </style>
-  </head>
-  <body>
-    <main class="card">
-      <header>
-        <div class="brand">
-          <img src="https://pkgreene.com/assets/brand/pk-green-logo.png" alt="PK Green Supply Venture official logo" width="72" height="72" style="flex-shrink:0;object-fit:contain;background:#fff;border-radius:14px;padding:5px;" />
-          <div><b>PK GREEN</b><small>SUPPLY VENTURE</small></div>
-        </div>
-        <p class="kicker">MEDICAL SUPPLIES · GHANA</p>
-        <h1>PK Green<br />Supply Venture</h1>
-        <p>Medical supplies, clinical disposables and biomedical equipment.</p>
-      </header>
-      <section class="actions" aria-label="Contact actions">
-        <a class="btn primary" href="https://pkgreene.com/request-a-quote.html"
-          >Request a quote ↗</a
-        >
-        <a class="btn" href="https://pkgreene.com/#catalog"
-          >Browse catalogue ↗</a
-        >
-        <a class="btn" href="https://wa.me/233533805134">WhatsApp</a>
-        <a class="btn" href="tel:+233502113175">Call sales</a>
-        <a
-          class="btn"
-          href="./pk-green-contact.vcf"
-          download="PK-Green-contact.vcf"
-          >Save contact</a
-        >
-        <button class="btn full" id="share">Share business card</button>
-        <p id="status" role="status" aria-live="polite"></p>
-      </section>
-      <section>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PK Green Supply Venture | Digital Business Card</title>
+<meta name="description" content="Contact PK Green Supply Venture and save or share their digital business card.">
+<meta name="theme-color" content="#153f37">
+<meta property="og:title" content="PK Green Supply Venture | Digital Business Card">
+<meta property="og:url" content="https://pkgreene.com/business-card.html">
+<meta property="og:image" content="https://pkgreene.com/assets/brand/pk-green-logo.png">
+<link rel="canonical" href="https://pkgreene.com/business-card.html"><link rel="icon" href="/assets/brand/pk-green-logo.png" type="image/png">
+<style>
+:root {color-scheme:light; --ink:#172b25;--muted:#52625b;--primary:#176859;--deep:#153f37;--line:#d8e2dd;--canvas:#f4f6f5; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:var(--ink); background:var(--canvas);}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 40px;line-height:1.5}
+.card{max-width:600px;margin:auto;background:white;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.hero{background:var(--deep);color:white;padding:24px;text-align:center}
+.brand{display:flex;align-items:center;gap:12px;text-align:left;font-weight:650;font-size:1rem;line-height:1.35}
+.logo{width:72px;height:72px;object-fit:contain;background:white;padding:5px;border-radius:16px;flex:none}
+.brand span{overflow-wrap:anywhere}
+.kicker{color:#d0e5de;font-size:.875rem;margin:24px 0 8px}
+h1{font-size:clamp(1.75rem,6vw,2.2rem);line-height:1.18;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+.role{color:#e0eee9;font-size:1rem;margin:8px 0 0}
+.motto{font-size:.875rem;color:#d3efc2;letter-spacing:.12em;font-weight:650;margin:14px 0 0}
+section{padding:24px;border-bottom:1px solid var(--line)}
+h2{font-size:1.2rem;line-height:1.35;margin:0 0 12px}
+p{margin:0 0 12px}
+section p{color:var(--muted)}
+.primary,.secondary,.quick,.sharebtn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 14px;border:1px solid var(--primary);border-radius:12px;font:inherit;font-weight:650;text-decoration:none;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.primary{color:white;background:var(--primary)}
+.secondary,.sharebtn{color:var(--primary);background:white}
+.quick{flex-direction:column;background:#f1f6f3;border-color:#a9c2b6;color:var(--deep);min-width:0;padding:12px 6px;font-size:.875rem}
+.primary:hover{background:#12584b}
+.secondary:hover,.sharebtn:hover,.quick:hover{background:#e5efea}
+a:active,button:active{filter:brightness(.92)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a66b08;outline-offset:3px}
+.actions{display:grid;gap:12px}
+.quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.help{font-size:.875rem;color:var(--muted);margin:0;text-align:center}
+.services,.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.services span,.tags span{background:#edf5f0;color:#234b3c;font-size:.875rem;padding:8px 10px;border-radius:8px}
+.item{display:grid;gap:5px;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.item:first-of-type{border:0;padding-top:0}
+.item>span,.item small{font-size:.875rem;font-weight:600;color:var(--muted)}
+.item a{color:var(--primary);min-height:48px;display:flex;align-items:center;font-weight:600;text-underline-offset:3px}
+.item strong{font-weight:550}
+.sharearea summary{cursor:pointer;color:var(--primary);font-weight:650;min-height:48px;display:list-item;padding:12px 0}
+.qr{width:184px;max-width:100%;height:auto;display:block;margin:12px auto;border:1px solid var(--line);border-radius:8px}
+.sharearea label{display:block;font-size:.875rem;font-weight:600;margin-bottom:6px}
+.sharearea input{width:100%;padding:12px;border:1px solid #829c8d;border-radius:8px;font:inherit;color:var(--ink);background:white}
+.sharetools{display:grid;gap:8px;margin-top:12px}
+.status:empty{display:none}
+.status{color:var(--deep);font-size:.875rem;overflow-wrap:anywhere;margin:10px 0 0}
+footer{text-align:center;padding:20px;background:#f1f5f2;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:380px){body{padding:8px 8px 24px}section,.hero{padding:18px}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head>
+<body><main class="card">
+<header class="hero"><div class="brand"><img class="logo" src="/assets/brand/pk-green-logo.png" width="72" height="72" alt=""><span>PK Green Supply Venture</span></div>
+<p class="kicker">MEDICAL SUPPLIES · GHANA</p>
+<h1>PK Green Supply Venture</h1><p class="role">Medical supplies · Ghana</p></header>
+<section class="actions" aria-label="Contact actions">
+<a class="primary" href="./pk-green-contact.vcf" download><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M11 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 8v6m-3-3h6"/></svg> Save contact</a>
+<p class="help">Open the contact file and follow your device’s instructions to add it.</p>
+<div class="quickgrid"><a class="quick" href="tel:+233502113175"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a15 15 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg><span>Call</span></a><a class="quick" href="https://wa.me/233533805134"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.5-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 12h8"/></svg><span>WhatsApp</span></a><a class="quick" href="https://pkgreene.com/#catalog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg><span>Catalogue</span></a><a class="quick" href="https://pkgreene.com/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg><span>Website</span></a></div>
+<a class="secondary" href="/request-a-quote.html">Request a quote</a>
+</section>
+<section>
         <h2>Products &amp; services</h2>
         <p>
           Request quotations for medical supplies for your clinic, hospital or
@@ -249,7 +77,7 @@ footer {
           ><span>Laboratory equipment</span>
         </div>
       </section>
-      <section>
+<section>
         <h2>Contact us</h2>
         <div class="item">
           <small>Sales telephone</small
@@ -264,7 +92,7 @@ footer {
           <small>Website</small><a href="https://pkgreene.com/">pkgreene.com</a>
         </div>
       </section>
-      <section>
+<section>
         <h2>Pickup location</h2>
         <div class="item">
           <small>Tema, Ghana</small
@@ -279,32 +107,42 @@ footer {
           >
         </div>
       </section>
-      <footer>PK GREEN SUPPLY VENTURE · GHANA</footer>
-    </main>
-    <script>
-const share = document.getElementById('share');
+<section class="sharearea" aria-labelledby="share-heading"><h2 id="share-heading">Share business card</h2><p>Send this card or let someone scan its QR code.</p>
+<button class="sharebtn" id="native-share" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg> Share link</button>
+<details><summary>Show QR code and link</summary><svg class="qr" viewBox="0 0 37 37" width="184" height="184" role="img" aria-label="QR code for PK Green Supply Venture business card" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="37" height="37" fill="white"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM5 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM24 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1z" fill="#111"/></svg><p class="help">Scan with a phone camera to open this business card.</p>
+<label for="card-url">Business card link</label><input id="card-url" readonly value="https://pkgreene.com/business-card.html" type="url">
+<div class="sharetools"><button class="secondary" id="copy-link" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg> Copy link</button></div></details><p class="status" id="status" role="status" aria-live="polite"></p></section>
+<footer>PK Green Supply Venture · GHANA</footer></main>
+<script>
+const urlField = document.getElementById('card-url');
+const share = document.getElementById('native-share');
+const copy = document.getElementById('copy-link');
 const status = document.getElementById('status');
-share?.addEventListener('click', async () => {
-  if (!status) return;
-  const url = location.href;
-  try {
-    if (navigator.share) {
-      await navigator.share({ title: 'PK Green Supply Venture', url });
-      status.textContent = 'Sharing complete.';
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(url);
-      status.textContent = 'Business card link copied.';
-    } else {
-      status.textContent = 'Copy this link: ' + url;
+const details = document.querySelector('.sharearea details');
+if (navigator.share) {
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share({title: document.title, url: urlField.value});
+      status.textContent = 'Link shared.';
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        details.open = true;
+        status.textContent = 'Sharing unavailable. Use the link below.';
+        urlField.focus();
+      }
     }
-  } catch (error) {
-    status.textContent =
-      error instanceof DOMException && error.name === 'AbortError'
-        ? 'Sharing cancelled.'
-        : 'Copy this link: ' + url;
+  });
+}
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(urlField.value);
+    status.textContent = 'Business card link copied.';
+  } catch {
+    urlField.focus();
+    urlField.select();
+    status.textContent = 'Select and copy the highlighted link.';
   }
 });
-
-    </script>
-  </body>
-</html>
+</script></body></html>
