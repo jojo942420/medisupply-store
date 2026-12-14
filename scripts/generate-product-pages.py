@@ -60,7 +60,7 @@ def document(path, title, description, body, image=""):
     brand = escape(BRAND)
     image = image or "assets/brand/laboratory-hero.webp"
     social_image = f'\n  <meta property="og:image" content="{ORIGIN}/{escape(image)}">'
-    stylesheet = "../product-pages.css" if PHARMACY else "../product-pages.css?v=store-polish-1"
+    stylesheet = "../product-pages.css" if PHARMACY else "../product-pages.css?v=separate-plus-1"
     brand_class = "" if PHARMACY else ' class="product-brand"'
     return f'''<!doctype html>
 <html lang="en-GH">
