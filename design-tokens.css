@@ -24,19 +24,37 @@
   --pk-panel: 16px;
 }
 
+:is(button.add[data-add], button.action[data-add-request]) {
+  justify-content: flex-start;
+  justify-self: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pk-green);
+  text-align: left;
+}
+
+:is(button.add[data-add], button.action[data-add-request]):is(:hover, :active, :disabled) {
+  background: transparent;
+  box-shadow: none;
+}
+
 .add-icon {
   display: grid;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border: 1.5px solid currentColor;
   border-radius: 50%;
+  background: var(--pk-green);
+  color: var(--pk-white);
 }
 
 .add-icon::before, .add-icon::after {
   grid-area: 1 / 1;
-  width: 8px;
+  width: 16px;
   height: 2px;
   border-radius: 1px;
   background: currentColor;
@@ -44,3 +62,8 @@
 }
 
 .add-icon::after { transform: rotate(90deg); }
+
+button:not(:disabled):hover > .add-icon { background: var(--pk-green-dark); }
+button:not(:disabled):active > .add-icon { box-shadow: inset 0 2px 3px rgb(0 0 0 / 20%); }
+button.action[data-add-request]:disabled { color: var(--pk-muted); }
+button:disabled > .add-icon { background: var(--pk-wash); color: var(--pk-muted); }
