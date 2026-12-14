@@ -65,7 +65,7 @@
 }
 </script>
 <link rel="stylesheet" href="store-theme.css?v=separate-plus-1">
-<link rel="stylesheet" href="storefront.css?v=flat-controls-1">
+<link rel="stylesheet" href="storefront.css?v=price-stock-panel-1">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
 <link rel="stylesheet" href="guides.css?v=store-polish-1">
 </head>
@@ -294,7 +294,7 @@ function productCard(product, index) {
     ? '<a href="products/' + encodeURIComponent(product.id) + '.html">' + name + '</a>'
     : name;
   const price = Number.isFinite(product.price)
-    ? '<p class="product-price"><data value="' + product.price + '">' + priceFormatter.formatToParts(product.price)
+    ? '<p class="product-price"><span class="price-label">Price</span><data value="' + product.price + '">' + priceFormatter.formatToParts(product.price)
         .map(({ type, value }) => type === "currency" ? '<span class="price-currency">' + value + '</span> ' : value)
         .join("") + '</data></p>'
     : '<p class="quote-price">Price on request</p>';
@@ -309,7 +309,7 @@ function productCard(product, index) {
     '</p><details class="product-specs"><summary><span class="specs-icon" aria-hidden="true"></span>Specifications</summary><p>' + escapeHtml(product.specification) +
     '</p>' + (product.specificationSource ? '<p><a href="' + escapeHtml(product.specificationSource) +
       '" target="_blank" rel="noopener noreferrer">Product specifications source</a></p>' : '') +
-    '</details><div class="card-footer"><div class="card-summary">' + price + '<div class="stock ' + (product.stock === true ? "in" : product.stock === false ? "out" : "") +
+    '</details><div class="card-footer"><div class="price-panel">' + price + '<div class="stock ' + (product.stock === true ? "in" : product.stock === false ? "out" : "") +
     '"><span class="dot" aria-hidden="true"></span>' + availability +
     '</div></div>' + action + '</div></div></article>';
 }
