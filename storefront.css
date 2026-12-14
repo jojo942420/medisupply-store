@@ -202,9 +202,21 @@ img { display: block; max-width: 100%; }
 .cart-notice:empty { display: none; }
 .cart-notice a { font-weight: 700; }
 
-.sales-agent-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; text-underline-offset: 4px; }
-.sales-agent-avatar { display: block; width: 44px; height: 44px; flex: 0 0 44px; padding: 2px; overflow: hidden; border: 1px solid var(--green-line); border-radius: 50%; background: var(--white); }
-.sales-agent-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.sales-help-link { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; text-underline-offset: 4px; }
+.sales-help-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid #a7c3b2;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #f9fffa, #cae0d0);
+  color: var(--forest);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 3px rgb(16 60 52 / 12%);
+}
+.sales-help-icon .chat-icon { transform: translateY(-1px); }
+.sales-help-link:hover .sales-help-icon { background: var(--white); }
 
 .contact-panel {
   display: grid;
