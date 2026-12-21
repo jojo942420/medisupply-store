@@ -68,9 +68,10 @@
 <link rel="stylesheet" href="storefront.css?v=price-stock-panel-1">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
 <link rel="stylesheet" href="guides.css?v=store-polish-1">
+<link rel="stylesheet" href="homepage-option-a.css?v=1">
 </head>
 
-<body>
+<body class="pk-showroom">
 <a class="skip" href="#catalog">Skip to supplies</a>
 <header class="masthead">
   <div class="nav wrap">
@@ -102,21 +103,27 @@
   <div class="hero-frame wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Medical supplies for clinics and labs</h1>
-        <p>Shop clinical disposables, diagnostic test kits and biomedical equipment. Our sales team can confirm stock and prepare a quote.</p>
+        <p class="pk-hero-eyebrow">Medical supplies for Ghana</p>
+        <h1 id="hero-title">Equip better care.</h1>
+        <p>Medical equipment, laboratory supplies and clinical consumables for healthcare providers. Browse the catalogue or request a quote from our sales team.</p>
         <div class="actions">
-          <a class="btn" href="#catalog" data-category-link="All">Store supplies</a>
+          <a class="btn" href="#catalog" data-category-link="All">Browse catalogue</a>
           <a class="text-link sales-help-link" href="#contact">
             <span class="sales-help-icon" aria-hidden="true"><span class="chat-icon"></span></span>
             <span>Product &amp; Quote Help</span>
           </a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="assets/brand/laboratory-hero.webp" alt="Gloved laboratory worker with a flask beside a microscope" fetchpriority="high">
-      </figure>
+      <figure class="hero-photo" role="img" aria-label="Illustrative arrangement of medical equipment and laboratory supplies"><figcaption>Illustrative image</figcaption></figure>
     </section>
   </div>
+  <nav class="pk-showroom-categories wrap" aria-label="Browse supply categories">
+    <a href="#catalog" data-category-link="Biomedical equipment"><img src="assets/products/jt-s70a.jpg" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Medical equipment</span></a>
+    <a href="#catalog" data-category-link="Laboratory test kits"><img src="assets/products/eldoncard-2511.png" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Laboratory test kits</span></a>
+    <a href="#catalog" data-category-link="Disposables"><img src="assets/products/bd-syringe-5ml.avif" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Consumables</span></a>
+    <a href="#catalog" data-category-link="Medical supplies"><img src="assets/products/omron-hem7183.jpg" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Medical supplies</span></a>
+    <a class="pk-showroom-quote" href="request-a-quote.html"><strong>Request a quote</strong><span>Tell us what your facility needs.</span></a>
+  </nav>
   <section class="shop wrap" id="catalog" aria-labelledby="catalog-title">
     <div class="shop-heading">
       <div class="shop-intro">
