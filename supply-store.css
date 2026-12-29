@@ -1,0 +1,142 @@
+.pk-showroom {
+  --pk-green:#006551;
+  --pk-green-dark:#073c39;
+  --pk-ink:#102e36;
+  --pk-wash:#edf8f5;
+  --pk-border:#dce8e6;
+  background:white;
+}
+.pk-showroom .wrap { width:min(1260px,91%); }
+.service { background:#093e3c; color:white; font-size:12px; }
+.service .wrap,.section-line { display:flex; align-items:center; justify-content:space-between; }
+.service .wrap { min-height:32px; }
+.service a,.departments a,.collections a,.browse { text-decoration:none; }
+.service a:hover,.departments a:hover,.section-line a:hover { text-decoration:underline; }
+.masthead { z-index:5; }
+.nav { gap:5%; min-height:82px; }
+.finder { display:flex; flex:1; max-width:620px; border:1px solid #c7dad6; background:#f8fbfa; border-radius:9px; overflow:hidden; }
+.finder:focus-within { outline:2px solid var(--pk-green); }
+.finder input { padding:0 18px; border:0; background:none; min-width:0; flex:1; font-size:14px; outline:none; }
+.finder button { display:grid; place-items:center; width:54px; height:46px; color:white; background:var(--pk-green); border:none; cursor:pointer; }
+.departments { display:flex; align-items:center; gap:3%; overflow:auto; white-space:nowrap; font-size:14px; font-weight:590; min-height:54px; }
+.departments a { padding-block:13px; }
+.departments a:last-child { margin-left:auto; color:var(--pk-green); font-weight:720; }
+.feature { background:linear-gradient(90deg,#e4f5f0 35%,#e4f5f0ed 42%,#e4f5f000 67%), url("assets/brand/laboratory-hero.webp") right 46% / 64% auto no-repeat #e4f5f0; border-radius:19px; overflow:hidden; }
+.lead { padding:clamp(38px,4vw,62px) 5%; }
+.lead .eyebrow { display:flex; align-items:center; gap:10px; color:#006551; font-size:12px; font-weight:730; text-transform:uppercase; letter-spacing:.13em; }
+.eyebrow::before { content:""; width:26px; height:2px; background:currentColor; }
+.lead h1 { margin:17px 0; font-size:clamp(44px,4.75vw,70px); line-height:1.02; letter-spacing:-.058em; font-weight:720; }
+.lead p:not(.eyebrow) { max-width:min(40ch,44%); color:#304f55; line-height:1.55; font-size:17px; }
+.browse { display:inline-flex; align-items:center; gap:24px; padding:11px 22px; background:var(--pk-green); color:white; border-radius:8px; margin-top:26px; font-size:15px; font-weight:640; }
+.browse span { font-size:20px; }
+.browse:hover,.finder button:hover { background:#07443c; }
+.section-line { margin:36px 0 18px; }
+.section-line h2,.shop-heading h2 { font-size:clamp(24px,2.15vw,34px); letter-spacing:-.045em; line-height:1.17; }
+.section-line a { font-size:14px; color:var(--pk-green); font-weight:650; }
+.departments-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+.departments-grid a { display:grid; justify-items:center; align-content:start; gap:12px; text-align:center; font-size:15px; font-weight:620; }
+.departments-grid img { width:100%; height:clamp(118px,10vw,153px); object-fit:contain; padding:14px; background:white; filter:brightness(.967); border-radius:14px; }
+.departments-grid a:hover { color:var(--pk-green); }
+.departments-grid a:hover img { outline:2px solid #89bdb3; }
+.pk-showroom .shop-heading { padding:24px 0; background:white; border:0; border-top:1px solid var(--line); border-radius:0; }
+.card { border-radius:14px; }
+.card h3 { letter-spacing:-.035em; }
+.card-category { color:#006551; }
+@media(max-width:960px){
+  .departments-grid { grid-template-columns:repeat(3,1fr); }
+  .feature { background-size:100% 100%,cover; background-position:center,right; }
+  .departments { gap:24px; }
+}
+@media(max-width:700px){
+  html { scroll-padding-top:130px; }
+  .pk-showroom .wrap { width:calc(100% - 32px); }
+  .nav { flex-wrap:wrap; padding:10px 0 12px; gap:10px; }
+  .finder { flex:1 0 100%; order:3; max-width:none; }
+  .finder button { height:42px; }
+  .service { font-size:11px; }
+  .departments { min-height:46px; font-size:13px; gap:20px; }
+  .feature { background:linear-gradient(180deg,#e4f5f0 55%,#e4f5f000 76%),url("assets/brand/laboratory-hero.webp") center bottom / 100% auto no-repeat #e4f5f0; }
+  .lead { padding:26px 22px clamp(164px,45vw,256px); }
+  .lead .eyebrow { font-size:10px; }
+  .lead h1 { font-size:clamp(32px,9.1vw,48px); margin:12px 0; }
+  .lead p:not(.eyebrow) { font-size:14px; max-width:36ch; }
+  .browse { margin-top:16px; padding:7px 16px; font-size:14px; }
+  .section-line { margin:26px 0 16px; }
+  .section-line a { font-size:12px; }
+  .departments-grid { gap:16px 9px; }
+  .departments-grid img { height:88px; padding:9px; }
+  .departments-grid a { font-size:12px; gap:6px; }
+}
+.pk-showroom .shop-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.pk-showroom .catalog-tools { flex:none; }
+@media(max-width:700px) {
+  .shop-intro p { display:none; }
+  .departments { mask-image:linear-gradient(90deg,#000 92%,transparent); }
+}
+/* Marketplace */
+
+.service { font-size:12px}
+.service .wrap { min-height:29px}
+.nav { min-height:72px}
+.departments { min-height:46px}
+
+.feature { border-radius:0; background:none}
+.lead { padding:44px 5%}
+.lead h1 { font-size:55px}
+.lead p:not(.eyebrow) { max-width:38ch; font-size:16px}
+.section-line { margin:27px 0 16px}
+.section-line h2 { font-size:27px}
+.departments-grid img { height:124px}
+.browse { margin-top:22px}
+.departments-grid a { font-size:14px}
+
+@media(max-width:700px) { .lead { padding:23px}
+.lead h1 { font-size:36px}
+.lead p:not(.eyebrow) { font-size:14px}
+.section-line h2 { font-size:22px}
+.departments-grid img { height:86px}
+.departments-grid a { font-size:12px}
+.browse { margin-top:14px}
+.departments { gap:17px}
+.service { font-size:11px}
+.nav { gap:6px}
+.lead .eyebrow { font-size:10px}
+}
+
+
+.pk-showroom { --pk-green:#1551b0; --pk-ink:#102b52; --pk-wash:#eff5ff}
+.service { background:#112c53}
+.feature { display:grid; grid-template-columns:1.9fr 1fr; gap:16px}
+.lead { position:relative; background:#e5efff; border-radius:18px; isolation:isolate; overflow:hidden; padding:46px 5%}
+.lead:after,.promo:after { content:''; position:absolute; inset:8% -1% 7% 52%; background:url(assets/products/omron-hem7183.jpg) center/contain no-repeat; mix-blend-mode:multiply; z-index:-1}
+.lead h1 { font-size:clamp(36px,4vw,60px)}
+.lead p:not(.eyebrow) { max-width:52%; font-size:15px}
+.eyebrow::before { display:none}
+.lead .eyebrow { color:#1551b0}
+.promos { display:grid; gap:16px}
+.promo { position:relative; isolation:isolate; background:#daf6ea; border-radius:18px; padding:26px; text-decoration:none; display:flex; flex-direction:column; justify-content:center; align-items:start; gap:20px}
+.promo strong { font-size:25px; line-height:1.12; letter-spacing:-.045em}
+.promo span { font-size:13px; font-weight:650}
+.promo:after { background-image:url(assets/products/wheelchair-teal.jpg); inset:11% 3% 11% 53%}
+.promo:last-child { background:#fff0dd}
+.promo:last-child:after { background-image:url(assets/products/erba-chem-5x.jpg)}
+.departments-grid img { border-radius:50%; height:115px; width:115px; padding:17px}
+.departments-grid a { gap:9px}
+.departments-grid { gap:0}
+
+@media(max-width:700px) { .feature { grid-template-columns:1fr; gap:10px}
+.lead { padding:24px 18px}
+.lead h1 { font-size:30px}
+.lead p:not(.eyebrow) { font-size:13px; max-width:58%}
+.lead:after { inset:16% -1% 7% 56%}
+.promos { grid-template-columns:1fr 1fr; gap:10px}
+.promo { padding:16px 12px; gap:10px}
+.promo strong { font-size:16px}
+.promo span { font-size:11px}
+.promo:after { inset:17% 2% 17% 56%}
+.departments-grid { row-gap:14px}
+.departments-grid img { height:80px; width:80px}
+}
+
+
+@media(max-width:370px) { .lead h1 { font-size:26px; } .promo strong { font-size:14px; } }

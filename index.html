@@ -68,22 +68,21 @@
 <link rel="stylesheet" href="storefront.css?v=price-stock-panel-1">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
 <link rel="stylesheet" href="guides.css?v=store-polish-1">
-<link rel="stylesheet" href="homepage-option-a.css?v=1">
+<link rel="stylesheet" href="supply-store.css?v=1">
 </head>
 
 <body class="pk-showroom">
 <a class="skip" href="#catalog">Skip to supplies</a>
+<div class="service"><div class="wrap"><a href="#pickup">Pickup in Klagon, Tema</a><a href="tel:+233502113175">Call 050 211 3175</a></div></div>
 <header class="masthead">
   <div class="nav wrap">
     <a class="brand" href="#" aria-label="PK GREEN SUPPLY VENTURE home">
       <span class="wordmark">PK GREEN <span>SUPPLY VENTURE</span></span>
     </a>
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="#catalog" data-category-link="All">Store supplies</a>
-      <a href="#catalog" data-category-link="Biomedical equipment">Equipment</a>
-      <a href="#catalog" data-category-link="Laboratory test kits">Laboratory</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <form class="finder" role="search">
+      <input id="search" type="search" aria-label="Search products" placeholder="Search products, brands or models">
+      <button aria-label="Search catalogue"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
     <div class="navright">
       <a class="quick-contact" href="https://wa.me/233533805134" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0533805134">
         <span class="chat-icon" aria-hidden="true"></span> WhatsApp
@@ -99,46 +98,48 @@
     </div>
   </div>
 </header>
+<nav class="departments wrap" aria-label="Main navigation">
+  <a href="#catalog" data-category-link="All">All supplies</a>
+  <a href="#catalog" data-category-link="Biomedical equipment">Medical equipment</a>
+  <a href="#catalog" data-category-link="Laboratory test kits">Test kits</a>
+  <a href="#catalog" data-category-link="Disposables">Disposables</a>
+  <a href="medical-supply-buying-guide.html">Buying guide</a>
+  <a href="#contact">Contact</a>
+  <a href="request-a-quote.html">Request a quote ↗</a>
+</nav>
 <main>
-  <div class="hero-frame wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="pk-hero-eyebrow">Medical supplies for Ghana</p>
-        <h1 id="hero-title">Equip better care.</h1>
-        <p>Medical equipment, laboratory supplies and clinical consumables for healthcare providers. Browse the catalogue or request a quote from our sales team.</p>
-        <div class="actions">
-          <a class="btn" href="#catalog" data-category-link="All">Browse catalogue</a>
-          <a class="text-link sales-help-link" href="#contact">
-            <span class="sales-help-icon" aria-hidden="true"><span class="chat-icon"></span></span>
-            <span>Product &amp; Quote Help</span>
-          </a>
-        </div>
-      </div>
-      <figure class="hero-photo" role="img" aria-label="Arrangement of medical equipment and laboratory supplies"></figure>
-    </section>
-  </div>
-  <nav class="pk-showroom-categories wrap" aria-label="Browse supply categories">
-    <a href="#catalog" data-category-link="Biomedical equipment"><img src="assets/products/jt-s70a.jpg" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Medical equipment</span></a>
-    <a href="#catalog" data-category-link="Laboratory test kits"><img src="assets/products/eldoncard-2511.png" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Laboratory test kits</span></a>
-    <a href="#catalog" data-category-link="Disposables"><img src="assets/products/bd-syringe-5ml.avif" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Consumables</span></a>
-    <a href="#catalog" data-category-link="Medical supplies"><img src="assets/products/omron-hem7183.jpg" alt="" width="240" height="160" loading="lazy" decoding="async"><span>Medical supplies</span></a>
-    <a class="pk-showroom-quote" href="request-a-quote.html"><strong>Request a quote</strong><span>Tell us what your facility needs.</span></a>
-  </nav>
+  <section class="feature wrap" aria-labelledby="hero-title">
+    <div class="lead">
+      <p class="eyebrow">Medical supplies</p>
+      <h1 id="hero-title">Blood pressure<br>monitors</h1>
+      <p>Find a digital monitor for your clinic or home.</p>
+      <a class="browse" href="#catalog" data-category-link="All" data-query="blood pressure">Shop supplies <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="promos">
+      <a class="promo" href="#catalog" data-category-link="All" data-query="wheelchair"><strong>Mobility<br>equipment</strong><span>Explore →</span></a>
+      <a class="promo" href="#catalog" data-category-link="All" data-query="analyzer"><strong>Laboratory<br>equipment</strong><span>Explore →</span></a>
+    </div>
+  </section>
+  <section class="collections wrap">
+    <div class="section-line"><h2>Shop by category</h2><a href="#catalog" data-category-link="All">View all →</a></div>
+    <div class="departments-grid">
+      <a href="#catalog" data-category-link="Biomedical equipment"><img src="assets/products/hospital-bed.jpg" alt=""><span>Equipment</span></a>
+      <a href="#catalog" data-category-link="Laboratory test kits"><img src="assets/products/wondfo-four-marker-combo.jpg" alt=""><span>Test kits</span></a>
+      <a href="#catalog" data-category-link="Microscopes"><img src="assets/products/evident-olympus-cx43-microscope-view-1.webp" alt=""><span>Microscopes</span></a>
+      <a href="#catalog" data-category-link="Disposables"><img src="assets/products/bd-syringe-5ml.avif" alt=""><span>Disposables</span></a>
+      <a href="#catalog" data-category-link="Medical supplies"><img src="assets/products/omron-hem7183.jpg" alt=""><span>Medical supplies</span></a>
+      <a href="#catalog" data-category-link="Ultrasound supplies"><img src="assets/products/mindray-c5-1s-probe-view-1.webp" alt=""><span>Ultrasound</span></a>
+    </div>
+  </section>
   <section class="shop wrap" id="catalog" aria-labelledby="catalog-title">
     <div class="shop-heading">
       <div class="shop-intro">
-        <h2 id="catalog-title">Store supplies</h2>
+        <h2 id="catalog-title">Product catalogue</h2>
         <p>Add products to your request, then review quantities and send it to sales.</p>
       </div>
       <div class="catalog-tools">
-        <label class="search-field" for="search">
-          <span class="search-label">Search supplies</span>
-          <span class="search-control">
-            <input id="search" class="search" type="search" placeholder="Product name, brand or model">
-          </span>
-        </label>
         <button class="control-button" id="openControls" type="button" aria-haspopup="dialog" aria-controls="catalogControls">
-          <span class="control-icon" aria-hidden="true"></span> Control
+          <span class="control-icon" aria-hidden="true"></span> Filters
         </button>
       </div>
     </div>
@@ -448,7 +449,7 @@ filters.forEach(button =>
   button.addEventListener("click", () => selectCategory(button.dataset.filter)));
 document.querySelectorAll("[data-category-link]").forEach(link =>
   link.addEventListener("click", () => {
-    search.value = "";
+    search.value = link.dataset.query || "";
     selectCategory(link.dataset.categoryLink);
   }));
 search.addEventListener("input", () => {
@@ -517,6 +518,14 @@ catalog.addEventListener("click", event => {
   window.setTimeout(() => { label.textContent = "Add Request"; }, 1100);
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
+const finder = document.querySelector('.finder');
+finder.addEventListener('submit', event => {
+  event.preventDefault();
+  search.value = search.value.trim();
+  selectCategory('All');
+  document.getElementById('catalog').scrollIntoView();
+  search.blur();
+});
 const requestedCategory = new URLSearchParams(location.search).get("category");
 const categoryNames = filters.map(button => button.dataset.filter);
 selectCategory(categoryNames.includes(requestedCategory) ? requestedCategory : "All");
