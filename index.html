@@ -93,7 +93,27 @@
 .pk-showroom .browse{font-size:13px;padding:10px 14px}
 }
 </style>
-</head>
+<style id="pk-bold-cards">
+.pk-showroom .card[data-product]{padding:0;border-radius:18px;background:white;overflow:hidden}
+.card[data-product] .body{background:#003e3e;color:white;padding:clamp(12px,1.4vw,20px);container-type:inline-size}
+.card[data-product] .body :is(h3,h3 a,summary){color:white}
+.card[data-product] .body p{color:#d1eae6}
+.card[data-product] .body :is(.brand-model,.product-price,.quote-price,.product-specs a){color:#c1f45a}
+.card[data-product] .brand-model{margin:0 0 9px;letter-spacing:.05em;text-transform:uppercase;font-size:.72rem}
+.card[data-product] .product-specs{margin:2px 0 8px}
+.card[data-product] .product-specs summary{color:#d1eae6}
+.card[data-product] .card-footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px}
+.card[data-product] .price-panel{display:grid;min-width:0;max-width:100%;padding:0;border:none;background:none;gap:12px;justify-items:start}
+.card[data-product] .stock{order:-1;background:none;padding:0;color:#d1eae6;border:0;font-size:.84rem;font-weight:500}
+.card[data-product] .stock.out{color:#ffcbbd}
+.card[data-product] .stock .dot,.card[data-product] .price-label,.card[data-product] [data-add-label]{display:none}
+.card[data-product] .body .product-price{font-size:clamp(18px,9cqi,26px);line-height:1.3}
+.card[data-product] .body .price-currency{font-size:.85em}
+.card[data-product] button.add{border-radius:50%}
+.card[data-product] .add-icon{border-color:white}
+.card[data-product] button.add:disabled{display:none}
+.card[data-product] .body :focus-visible{outline:3px solid #c1f45a;outline-offset:3px}
+</style></head>
 
 <body class="pk-showroom">
 <a class="skip" href="#catalog">Skip to supplies</a>
@@ -333,9 +353,8 @@ function productCard(product, index) {
     : '<button class="add" type="button" aria-label="Add Request for ' + name +
       '" data-add><span class="add-icon" aria-hidden="true"></span><span data-add-label>Add Request</span></button>';
   return '<article class="card" data-product="' + index + '" data-view="0">' + renderPhotoGallery(product, name) +
-    '<div class="body"><span class="card-category">' + escapeHtml(product.category) + '</span><h3>' + productTitle + '</h3><p class="brand-model">' + escapeHtml(product.brand) + ' · ' +
-    escapeHtml(product.model) + '</p><p>' + escapeHtml(product.description) +
-    '</p><details class="product-specs"><summary><span class="specs-icon" aria-hidden="true"></span>Specifications</summary><p>' + escapeHtml(product.specification) +
+    '<div class="body"><p class="brand-model">' + escapeHtml(product.brand) + ' · ' +
+    escapeHtml(product.model) + '</p><h3>' + productTitle + '</h3><details class="product-specs"><summary>Details &amp; specs</summary><p>' + escapeHtml(product.category) + '</p><p>' + escapeHtml(product.description) + '</p><p>' + escapeHtml(product.specification) +
     '</p>' + (product.specificationSource ? '<p><a href="' + escapeHtml(product.specificationSource) +
       '" target="_blank" rel="noopener noreferrer">Product specifications source</a></p>' : '') +
     '</details><div class="card-footer"><div class="price-panel">' + price + '<div class="stock ' + (product.stock === true ? "in" : product.stock === false ? "out" : "") +
