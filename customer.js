@@ -21,16 +21,36 @@ panel.innerHTML=`<style>
 #customerPanel a{display:block;color:#075348;padding:12px 0;text-decoration:underline;overflow-wrap:anywhere;border-bottom:1px solid #dbe4df}
 #customerPanel [role=status]{color:#963a21}
 #customerPanel :focus-visible{outline:3px solid #197952;outline-offset:2px}
+#customerPanel{--brand:${pk?'#102e4a':'#004728'};--link:${pk?'#006960':'#984008'};inset:0 0 0 auto;margin:0;width:min(100%,480px);max-width:100%;height:100dvh;max-height:100%;border-radius:0;padding:20px clamp(20px,4vw,40px) max(22px,env(safe-area-inset-bottom));color:#14212a;overscroll-behavior:contain;box-shadow:-12px 0 50px #001c3024}
+#customerPanel[open]{display:flex;flex-direction:column}
+#customerPanel>*{flex-shrink:0}
+#customerPanel::backdrop{background:#10232955;backdrop-filter:blur(3px)}
+body:has(#customerPanel[open]){overflow:hidden}
+#customerPanel #closeAccount{border:0;margin:0 12px 0 -10px;padding:10px;display:inline-grid;place-items:center;vertical-align:middle}
+#customerPanel .accountBar{display:flex;align-items:center;color:var(--brand);font-weight:700;border-bottom:1px solid #e4e9e8;padding-bottom:12px}
+#customerPanel h2{font:700 clamp(26px,4vw,32px)/1.15 system-ui;letter-spacing:-.04em;margin:32px 0 12px}
+#customerPanel form[method=post]{display:flex;flex-direction:column;flex:1 0 auto}
+#customerPanel label{font:600 14px/1.5 system-ui;margin:10px 0}
+#customerPanel input{font:400 16px/1.5 system-ui;border-color:#879693;border-radius:7px;min-height:48px;margin:6px 0 0}
+#customerPanel button[type=submit]{background:var(--brand);border:0;min-height:50px;border-radius:8px;margin-top:auto;font-size:16px}
+#customerPanel #switchAccount,#customerPanel #resetStart{color:var(--link);border:0}
+#customerPanel #resetStart{align-self:flex-end;padding:0;margin:0}
+#customerPanel button:hover{filter:brightness(.94)}
+#customerPanel :focus-visible{outline-color:var(--link)}
+#customerPanel p:empty{display:none}
+#customerPanel form[method=post]>p:last-of-type{margin-bottom:24px}
+@media(prefers-reduced-motion:no-preference){
+#customerPanel[open]{animation:accountSlide .24s ease-out}
+@keyframes accountSlide{from{transform:translateX(100%)}to{transform:translateX(0)}}}
 </style>
-<button id="closeAccount" style="float:right">Close</button>
-<small>${pk?'PK Green':'Dek450 Pharmacy'}</small>
+<div class="accountBar"><button id="closeAccount" aria-label="Back to shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>${pk?'PK Green':'Dek450 Pharmacy'}</div>
 <h2 id="customerTitle">Customer account</h2>
 <form method="post"><label>Email address<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="current-password"></label>
 <label hidden id="repeatField">Repeat password<input type="password" name="again" autocomplete="new-password"></label>
 <div id="signupMail" hidden><p>Verify your email to receive order confirmations.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>Choose 15–128 characters and save your password. After signing in, create a recovery code. It is required to reset your password. No previous purchases are linked.</p>
 <p>Optional. Signing in saves encrypted links for new online orders at this store. Anyone with your password can open them. The session lasts one hour in this tab. For a shared device, use guest checkout.</p>
-<button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button> <button type="button" id="resetStart">Forgot password?</button></form>
+<button type="button" id="resetStart">Forgot password?</button><button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button></form>
 <form method="post" id="recovery" hidden>
 <p>Use a recovery code you saved while signed in. Verified accounts also need a code sent by email. Without a saved code, your encrypted history cannot be recovered.</p>
 <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
@@ -103,7 +123,7 @@ window.saveCustomerOrder=async(value,reference)=>{
 };
 async function show(){
  const s=session(),id=++seq;
- form.hidden=!!s;section.hidden=!s;$('#customerTitle').textContent=s?'Order history':join?'Create account':'Customer sign-in';
+ form.hidden=!!s;section.hidden=!s;$('#customerTitle').textContent=s?'Order history':join?'Create account':'Sign in to your account';
  $('#historyList').replaceChildren();message.textContent='';
  if(!s){trigger.textContent='My account';return}
  trigger.textContent='My orders';message.textContent='Loading orders…';
@@ -125,13 +145,13 @@ async function show(){
  $('#older').hidden=entries.length<=20;$('#newer').hidden=!offset;
  }catch(e){message.textContent=e.message}
 }
-trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();show()};
+trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();panel.scrollTop=0;show()};
 $('#closeAccount').onclick=()=>panel.close();
 panel.onclose=()=>{seq++;form.reset();$('#historyList').replaceChildren()};
 $('#switchAccount').onclick=()=>{
  join=!join;toggleCode($('#signupMail'),join);$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
  form.elements.password.autocomplete=join?'new-password':'current-password';
- submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';form.reset();show()
+ submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';form.reset();show();panel.scrollTop=0;form.elements.email.focus({preventScroll:true})
 };
 const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
 async function proof(code){
@@ -154,8 +174,8 @@ async function unwrap(data,key){
 const recovery=$('#recovery'),backup=$('#backupCode');
 function cancelRecovery(){toggleCode($('#resetMail'),false);recovery.reset();recovery.hidden=true;backup.textContent='';form.hidden=!!session();message.textContent=''}
 panel.addEventListener('close',cancelRecovery);
-$('#resetStart').onclick=()=>{form.hidden=true;recovery.hidden=false;message.textContent='';recovery.elements.email.focus()};
-$('#resetCancel').onclick=cancelRecovery;
+$('#resetStart').onclick=()=>{form.hidden=true;recovery.hidden=false;$('#customerTitle').textContent='Reset password';message.textContent='';recovery.elements.email.focus()};
+$('#resetCancel').onclick=()=>{cancelRecovery();show()};
 $('#backup').onclick=async()=>{
  const s=session();if(!s)return;
  if(!confirm('Create a single-use recovery code? Any previous recovery code will stop working.'))return;
@@ -180,7 +200,7 @@ recovery.onsubmit=async e=>{
  }
  const master=await unwrap(response.backup,code),salt=randomHex(24);
  await post('reset',{...auth,otp:fields.otp.value,password,salt,wrapped:await wrap(master,await passwordKey(password,salt))});
- cancelRecovery();message.textContent='Password changed. Sign in and create a fresh recovery code.';
+ cancelRecovery();$('#customerTitle').textContent='Sign in to your account';message.textContent='Password changed. Sign in and create a fresh recovery code.';
  }catch{message.textContent='Reset not confirmed. Check your email address and unused recovery code, or try again later.'}
  finally{btn.disabled=false}
 };
