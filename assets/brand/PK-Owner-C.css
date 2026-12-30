@@ -1,0 +1,42 @@
+/* Append after existing dashboard.css. PK Green / Warm Editorial */
+:root {
+  --ink:#222e2c; --muted:#51625c; --line:#dedfd5; --forest:#265948;
+  --canvas:#f6f4ee; --wash:#e5eee7; --mint:#edf4ed; --sand:#f5ead8;
+  --paper:white; font-family:Inter,system-ui,sans-serif;
+}
+html,body,body:has(#dashboard:not([hidden])){background:var(--canvas);color:var(--ink)}
+.masthead{background:var(--canvas);border:0;border-bottom:1px solid var(--line)}
+.brand-wordmark,h1,h2,h3,.login-card h1{color:var(--ink);letter-spacing:-.035em}
+.brand-caption,.login-card>p,.muted{color:var(--muted)}
+#login.login-stage{display:flex;flex-direction:column;width:min(100%,465px);margin:clamp(12px,4vh,44px) auto;min-height:0;gap:0;padding:16px;background:white;border-radius:22px;box-shadow:0 12px 48px #263a2710}
+#login .login-image{display:flex;order:-1;align-items:center;min-height:clamp(108px,18vh,175px);padding:20px;background:var(--canvas) url(https://pkgreene.com/assets/products/omron-hem7183.jpg) 96% 50%/46% auto no-repeat;background-blend-mode:multiply;border-radius:14px}
+#login .login-image img{display:none}
+#login .login-image:before{content:"Store access";max-width:5ch;font-size:clamp(25px,6vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1.06}
+#login .login-card{padding:22px 12px 8px;width:100%}
+#login-form input,#sign-in{min-height:48px;border-radius:10px}
+#sign-in{width:100%}
+#dashboard .owner-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+#dashboard .owner-sidebar{position:static;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:transparent;border:0;box-shadow:none;padding:0}
+.owner-sidebar .tabs{display:flex;gap:6px;margin:0;border:0}
+.owner-sidebar .tabs button[aria-pressed]{text-align:center;min-height:44px;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:10px}
+.owner-sidebar .tabs button[aria-pressed=true],.owner-sidebar .tabs button[aria-pressed]:hover{background:var(--forest);color:white}
+.owner-sidebar .owner-storefront{margin:0;padding:0 10px;border:0;color:var(--forest)}
+.panel,.owner-workspace dialog,.order-overview>div,.finance-kpis div{background:white;box-shadow:none;border:1px solid var(--line);border-radius:16px}
+#dashboard :is(.order-overview,.finance-kpis)>div{background:white;color:var(--ink);padding:clamp(12px,2vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#dashboard :is(.order-overview,.finance-kpis)>div:first-child{background:var(--forest);color:white}
+#dashboard :is(.order-overview,.finance-kpis)>div :is(dt,dd,span,strong){color:inherit}
+#dashboard :is(.order-overview,.finance-kpis)>div:first-child dd{color:#d1fa98}
+.finance-panel,.finance-dialog{--finance-pale:var(--wash);--finance-border:var(--line);--finance-green:var(--forest)}
+.filters,.finance-controls,#product-form fieldset,.finance-broadcast,.finance-payment{background:#f8f8f4;border-color:var(--line)}
+#product-list .entry:hover,.entry:hover,button.quiet:enabled:hover,#product-list button.quiet:hover{background:var(--wash);color:var(--forest);border-color:#aac2b4}
+button.quiet,input,select,textarea{border-color:#b4c4bb;color:var(--ink)}
+button:not(.quiet,.danger,.tabs button,#toggle-password):enabled:hover,#sign-in:enabled:hover{background:#183d32;color:white}
+:focus-visible{outline:3px solid #32745d;outline-offset:3px}
+@media(max-width:620px){
+  #dashboard .owner-grid{gap:12px}
+  .owner-sidebar .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .owner-sidebar .tabs button[aria-pressed]{padding:8px 4px}
+  #dashboard .finance-kpis{grid-template-columns:1fr}
+  #login .login-card{padding-inline:2px}
+}
+#login[hidden],#dashboard[hidden]{display:none!important}
