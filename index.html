@@ -69,6 +69,30 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/pk-green-logo.png">
 <link rel="stylesheet" href="guides.css?v=store-polish-1">
 <link rel="stylesheet" href="supply-store.css?v=1">
+<style id="pk-clinical">
+.pk-showroom{--pk-green:#00645d;--pk-ink:#092f30;--pk-wash:#eef8f5}
+.pk-showroom :is(.service,.masthead,.masthead .nav){background:#003e3e;color:white;border-color:#235858}
+.pk-showroom .masthead :is(.wordmark,.wordmark span,.brand,.quick-contact,.cart){color:white;background:transparent}
+.pk-showroom .finder{background:white;color:#092f30}
+.pk-showroom .finder input{color:#092f30}
+.pk-showroom .finder button,.pk-showroom .browse,.pk-showroom #cartCount{background:#c1f45a;color:#073835;border-color:transparent}
+.pk-showroom :is(.finder button,.browse):hover{background:#d9ff91;color:#032d2a}
+.pk-showroom .finder:focus-within{outline:3px solid #c1f45a}
+.pk-showroom .feature{display:block}
+.pk-showroom .lead{background:linear-gradient(90deg,#003838 0%,#003838 38%,#003838ef 48%,#00383822 78%),url("assets/brand/laboratory-hero.webp") right center/65% auto no-repeat #003838;padding:clamp(32px,4vw,58px) 5%;border-radius:16px}
+.pk-showroom .lead:after{content:none}
+.pk-showroom .lead h1{font-size:clamp(32px,5vw,72px);color:white;letter-spacing:-.05em;line-height:1.06}
+.pk-showroom .lead h1 span{color:#c1f45a}
+.pk-showroom .lead p{color:#effffb;max-width:min(37ch,46%)}
+.pk-showroom .browse{display:inline-flex;gap:16px;align-items:center;min-height:44px}
+@media(max-width:700px){
+.pk-showroom .lead{padding:24px 5%;background-size:100% 100%,cover;background-position:center,65% center;background-image:linear-gradient(90deg,#003838 0%,#003838f7 32%,#003838cf 57%,#00383822 99%),url("assets/brand/laboratory-hero.webp")}
+.pk-showroom .lead h1{font-size:clamp(22px,6.5vw,36px)}
+.pk-showroom .lead p{max-width:62%;font-size:13px}
+.pk-showroom .lead .eyebrow{font-size:10px}
+.pk-showroom .browse{font-size:13px;padding:10px 14px}
+}
+</style>
 </head>
 
 <body class="pk-showroom">
@@ -111,14 +135,11 @@
   <section class="feature wrap" aria-labelledby="hero-title">
     <div class="lead">
       <p class="eyebrow">Medical supplies</p>
-      <h1 id="hero-title">Blood pressure<br>monitors</h1>
-      <p>Find a digital monitor for your clinic or home.</p>
-      <a class="browse" href="#catalog" data-category-link="All" data-query="blood pressure">Shop supplies <span aria-hidden="true">→</span></a>
+      <h1 id="hero-title">Equip your clinic.<br><span>Stock your lab.</span></h1>
+      <p>Medical equipment, test kits and everyday clinical supplies.</p>
+      <a class="browse" href="#catalog" data-category-link="All">Browse products <span aria-hidden="true">→</span></a>
     </div>
-    <div class="promos">
-      <a class="promo" href="#catalog" data-category-link="All" data-query="wheelchair"><strong>Mobility<br>equipment</strong><span>Explore →</span></a>
-      <a class="promo" href="#catalog" data-category-link="All" data-query="analyzer"><strong>Laboratory<br>equipment</strong><span>Explore →</span></a>
-    </div>
+
   </section>
   <section class="collections wrap">
     <div class="section-line"><h2>Shop by category</h2><a href="#catalog" data-category-link="All">View all →</a></div>
