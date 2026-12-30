@@ -36,44 +36,61 @@ function addBasketProduct(id) {
 }
 
 const requestCheckoutURL = new URL("checkout.html", document.currentScript.src);
-function openRequestCheckout() {
-  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) {
-    location.assign(requestCheckoutURL);
-    return;
+function openRequestCheckout(){
+  const panel=document.createElement('aside');
+  if(!panel.showPopover){location.assign(requestCheckoutURL);return}
+  document.getElementById('requestCheckout')?.remove();
+  panel.id='requestCheckout';
+  panel.setAttribute('popover','auto');
+  panel.setAttribute('aria-label','Request basket');
+  panel.innerHTML=`<style>
+  #requestCheckout{position:fixed;inset:12px 12px auto auto;margin:0;padding:18px;border:1px solid #cdded9;border-radius:18px;width:min(390px,calc(100vw - 24px));box-sizing:border-box;max-height:85dvh;overflow:auto;box-shadow:0 12px 50px #00292530;color:#073835;background:white;font:500 15px/1.45 system-ui}
+  #requestCheckout section{display:grid;grid-template-columns:54px 1fr;gap:12px;border-top:1px solid #dce9e4;padding:12px 0;overflow-wrap:anywhere}
+  #requestCheckout img{width:54px;height:54px;object-fit:contain}
+  #requestCheckout button,#requestCheckout a{color:#003e3e;background:#edf5f1;border:none;padding:0 10px;border-radius:10px;cursor:pointer;min-height:44px;min-width:44px;font:600 14px system-ui;text-align:center}
+  #requestCheckout a{background:#c1f45a;text-decoration:none;display:grid;place-items:center;margin-top:8px}
+  #requestCheckout footer{background:white;position:sticky;bottom:0;padding:4px 0}
+  #requestCheckout output{padding:0 10px}
+  #requestCheckout section button{margin:6px 4px 0 0}
+  </style><strong>Request basket</strong><div></div><p role="status"></p><footer><button type="button" style="width:100%">Continue shopping</button><a>Review request →</a></footer>`;
+  const link=panel.querySelector('a'),status=panel.querySelector('p'),list=panel.querySelector('div');
+  link.href=requestCheckoutURL;
+  panel.querySelector('button').onclick=()=>panel.hidePopover();
+  panel.ontoggle=()=>{if(!panel.matches(':popover-open'))panel.remove()};
+  const money=value=>'GH₵ '+value.toFixed(2);
+  function draw(){
+    let total=0,quotes=0;
+    const lines=getBasket();
+    list.replaceChildren();
+    for(const line of lines){
+      const product=products.find(p=>p.id===line.id),row=document.createElement('section');
+      row.innerHTML='<img alt=""><div><strong></strong><br><span></span><br><button type="button">−</button><output></output><button type="button">+</button><button type="button">Remove</button></div>';
+      const src=product.photos?.[0]?.src;
+      if(src)row.querySelector('img').src=typeof productPhotoUrl==='function'?productPhotoUrl(src):new URL(src,requestCheckoutURL);
+      row.querySelector('strong').textContent=product.name;
+      row.querySelector('output').textContent=line.quantity;
+      const priced=Number.isFinite(product.price);
+      if(priced)total+=product.price*line.quantity;else quotes++;
+      row.querySelector('span').textContent=priced?money(product.price*line.quantity):'Quote needed';
+      row.querySelectorAll('button').forEach((btn,i)=>{
+        btn.setAttribute('aria-label',['Decrease ','Increase ','Remove '][i]+product.name);
+        btn.disabled=i===0&&line.quantity===1||i===1&&line.quantity>=999;
+        btn.onclick=()=>{
+          const current=getBasket(),entry=current.find(e=>e.id===line.id);
+          if(!entry){draw();return}
+          entry.quantity=i===2?0:Math.min(999,Math.max(1,entry.quantity+(i?1:-1)));
+          if(!saveBasket(current.filter(e=>e.quantity))){status.textContent='Could not save this change.';return}
+          if(typeof updateBasketCount==='function')updateBasketCount();
+          const notice=document.getElementById('cartNotice');if(notice)notice.replaceChildren();
+          const index=[...list.children].indexOf(row);
+          draw();
+          (list.children[index]?.querySelectorAll('button')[i]||panel.querySelector('footer button')).focus();
+        };
+      });
+      list.append(row);
+    }
+    link.style.display=lines.length?'grid':'none';
+    status.textContent=!lines.length?'Your basket is empty.':(quotes<lines.length?'Priced items: '+money(total)+'. ':'')+(quotes?'Sales will quote unpriced items. ':'')+'Delivery confirmed separately.';
   }
-  if (document.getElementById("requestCheckout")) return;
-  const panel = document.createElement("dialog");
-  panel.id = "requestCheckout";
-  panel.setAttribute("aria-label", "Checkout");
-  panel.innerHTML = `<style>
-    #requestCheckout{width:min(1060px,96vw);max-width:none;height:92vh;height:92dvh;max-height:none;padding:0;border:0;border-radius:18px;overflow:hidden;background:white;margin:auto}
-    #requestCheckout[open]{display:flex;flex-direction:column}
-    #requestCheckout::backdrop{background:#002b2ac2}
-    #requestCheckout div{background:#003e3e;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px}
-    #requestCheckout button,#requestCheckout a{font:600 14px system-ui;color:white;min-height:44px;display:flex;align-items:center}
-    #requestCheckout button{cursor:pointer;background:#c1f45a;color:#003e3e;padding:0 14px;border:0;border-radius:24px}
-    #requestCheckout iframe{width:100%;flex:1;border:0;min-height:0}
-  </style><div><button type="button" autofocus>Continue shopping</button><a>Full checkout ↗</a></div><iframe title="Checkout"></iframe>`;
-  const frame = panel.querySelector("iframe");
-  panel.querySelector("a").href = requestCheckoutURL;
-  panel.querySelector("button").onclick = () => panel.close();
-  frame.onload = () => {
-    const doc = frame.contentDocument;
-    if (!doc) return;
-    doc.querySelectorAll('a[href^="index.html"]').forEach(link => {
-      if (link.hash === "#pickup") link.target = "_blank";
-      else link.onclick = e => { e.preventDefault(); panel.close(); };
-    });
-  };
-  frame.src = requestCheckoutURL;
-  const root = document.documentElement;
-  const overflow = root.style.overflow;
-  panel.onclose = () => {
-    root.style.overflow = overflow;
-    panel.remove();
-    if (typeof updateBasketCount === "function") updateBasketCount();
-  };
-  document.body.append(panel);
-  panel.showModal();
-  root.style.overflow = "hidden";
+  document.body.append(panel);draw();panel.showPopover();
 }
