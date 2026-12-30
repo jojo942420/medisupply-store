@@ -54,6 +54,15 @@ dek450CatalogReady.then(() => {
     byId("basketCount").hidden = !count;
     byId("emptyBasket").hidden = count > 0;
     byId("basketNote").hidden = !count;
+    let amount=0,unpriced=0;
+    for(const item of basket){
+      const price=productIndex.get(item.id)?.price;
+      if(Number.isFinite(price))amount+=price*item.quantity;else unpriced++;
+    }
+    let amountLine=byId('pricedSubtotal');
+    if(!amountLine){amountLine=document.createElement('strong');amountLine.id='pricedSubtotal';amountLine.setAttribute('aria-live','polite');byId('basketNote').before(amountLine)}
+    amountLine.hidden=!count;
+    amountLine.textContent=unpriced===basket.length?'Total pending quote':(unpriced?'Priced items only: ':'Items subtotal: ')+'GH₵ '+amount.toFixed(2)+(unpriced?' + items awaiting quote':'');
     byId("reviewButton").disabled = !count;
   }
 
@@ -72,6 +81,9 @@ dek450CatalogReady.then(() => {
       const name = document.createElement("strong");
       name.textContent = product.name;
       info.append(name);
+      const pricing=document.createElement('p');
+      pricing.textContent=Number.isFinite(product.price)?'GH₵ '+product.price.toFixed(2)+' per '+(product.unit||'item'):'Quote needed';
+      info.append(pricing);
       if (product.category === "Biomedical equipment") {
         const lead = document.createElement("p");
         lead.className = "line-timing";
