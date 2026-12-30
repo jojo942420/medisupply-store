@@ -28,11 +28,21 @@ panel.innerHTML=`<style>
 <form method="post"><label>Email address<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="current-password"></label>
 <label hidden id="repeatField">Repeat password<input type="password" name="again" autocomplete="new-password"></label>
-<p id="joinNote" hidden>Choose 15–128 characters and save your password. There is no password reset. Email is a sign-in name only. No previous purchases are linked.</p>
+<p id="joinNote" hidden>Choose 15–128 characters and save your password. After signing in, create a recovery code. It is required to reset your password. Email is a sign-in name only. No previous purchases are linked.</p>
 <p>Optional. Signing in saves encrypted links for new online orders at this store. Anyone with your password can open them. The session lasts one hour in this tab. For a shared device, use guest checkout.</p>
-<button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button></form>
+<button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button> <button type="button" id="resetStart">Forgot password?</button></form>
+<form method="post" id="recovery" hidden>
+<p>Use a recovery code you saved while signed in. Email recovery is not available. Without a saved code, your encrypted history cannot be recovered.</p>
+<label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+<label>Recovery code<input type="password" name="code" autocomplete="off" required maxlength="48"></label>
+<label>New password (15–128 characters)<input name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
+<label>Repeat new password<input name="again" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
+<button type="submit">Reset password</button><button id="resetCancel" type="button">Back to sign in</button></form>
 <section hidden><p>New orders placed while signed in appear here. Guest orders and WhatsApp conversations are separate.</p>
 <div id="historyList"></div><button id="older">Older</button> <button id="newer">Newer</button>
+<hr><button id="backup">Create recovery code</button>
+<p>Save the code in a password manager. It appears once and lets you reset your password and unlock orders. Never share it.</p>
+<code id="backupCode" style="overflow-wrap:anywhere;user-select:all"></code>
 <hr><button id="signOut">Sign out</button> <button id="eraseAccount">Delete account</button></section>
 <p role="status"></p>`;
 document.body.append(panel);
@@ -45,7 +55,7 @@ function session(){
 }
 function clear(){
  try{sessionStorage.removeItem(keyName)}catch{}
- seq++;$('#historyList').replaceChildren();form.reset();section.hidden=true;form.hidden=false;trigger.textContent='My account';
+ $('#backupCode').textContent='';seq++;$('#historyList').replaceChildren();form.reset();section.hidden=true;form.hidden=false;trigger.textContent='My account';
 }
 async function post(path,data={},s=null){
  const response=await fetch(api+'/'+path,{method:'POST',headers:{'content-type':'application/json',...(s?{Authorization:'Bearer '+s.token}:{})},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(16000)});
@@ -97,9 +107,57 @@ trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();show()};
 $('#closeAccount').onclick=()=>panel.close();
 panel.onclose=()=>{seq++;form.reset();$('#historyList').replaceChildren()};
 $('#switchAccount').onclick=()=>{
- join=!join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
+ join=!join;$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
  form.elements.password.autocomplete=join?'new-password':'current-password';
  submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';form.reset();show()
+};
+const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
+async function proof(code){
+ const data=await crypto.subtle.digest('SHA-256',enc.encode(location.origin+'|recovery|'+code));
+ return Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0')).join('')
+}
+async function passwordKey(password,salt){
+ const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+ return encode(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode(location.origin+salt)},base,256));
+}
+async function wrap(master,key){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},await importKey({key}),decode(master));
+ return encode([...iv,...new Uint8Array(bytes)])
+}
+async function unwrap(data,key){
+ const bytes=decode(data);
+ return encode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},await importKey({key}),bytes.slice(12)))
+}
+const recovery=$('#recovery'),backup=$('#backupCode');
+function cancelRecovery(){recovery.reset();recovery.hidden=true;backup.textContent='';form.hidden=!!session();message.textContent=''}
+panel.addEventListener('close',cancelRecovery);
+$('#resetStart').onclick=()=>{form.hidden=true;recovery.hidden=false;message.textContent='';recovery.elements.email.focus()};
+$('#resetCancel').onclick=cancelRecovery;
+$('#backup').onclick=async()=>{
+ const s=session();if(!s)return;
+ if(!confirm('Create a single-use recovery code? Any previous recovery code will stop working.'))return;
+ const code=encode(crypto.getRandomValues(new Uint8Array(32)));
+ $('#backup').disabled=true;
+ try{
+ await post('backup',{proof:await proof(code),backup:await wrap(s.key,code)},s);
+ if(panel.open&&session()?.token===s.token)backup.textContent=code;
+ }catch{message.textContent='Could not confirm recovery setup. Try again.'}
+ finally{$('#backup').disabled=false}
+};
+recovery.onsubmit=async e=>{
+ e.preventDefault();
+ const fields=recovery.elements,email=fields.email.value,password=fields.password.value,code=fields.code.value.trim();
+ if(password!==fields.again.value){message.textContent='Passwords do not match.';return}
+ const btn=recovery.querySelector('button[type=submit]');btn.disabled=true;
+ try{
+ const auth={email,proof:await proof(code)};
+ const response=await post('recover',auth);
+ const master=await unwrap(response.backup,code),salt=randomHex(24);
+ await post('reset',{...auth,password,salt,wrapped:await wrap(master,await passwordKey(password,salt))});
+ cancelRecovery();message.textContent='Password changed. Sign in and create a fresh recovery code.';
+ }catch{message.textContent='Reset not confirmed. Check your email address and unused recovery code, or try again later.'}
+ finally{btn.disabled=false}
 };
 form.onsubmit=async e=>{
  e.preventDefault();if(submit.disabled)return;
@@ -108,9 +166,9 @@ form.onsubmit=async e=>{
  submit.disabled=$('#switchAccount').disabled=true;message.textContent='Please wait…';
  try{
  sessionStorage.setItem(keyName+'.test','1');sessionStorage.removeItem(keyName+'.test');
- const {token,salt}=await post(join?'join':'login',{email,password});
- const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
- const key=encode(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode(location.origin+salt)},base,256));
+ const {token,salt,wrapped}=await post(join?'join':'login',{email,password});
+ const root=await passwordKey(password,salt);
+ const key=wrapped?await unwrap(wrapped,root):root;
  if(!panel.open){await post('logout',{},{token});return}
  sessionStorage.setItem(keyName,JSON.stringify({token,key,expiry:Date.now()+3540000}));form.reset();offset=0;await show()
  }catch(e){message.textContent=e.message}finally{submit.disabled=$('#switchAccount').disabled=false}
