@@ -139,6 +139,18 @@
 .card[data-product] .price-panel{display:block;min-width:0}
 .card[data-product] button.add{flex:none}
 @media(max-width:600px){.signature-media .gallery-open{aspect-ratio:.84}.card[data-product] .body{padding:10px}.card[data-product] .body .product-price{font-size:16px}}
+
+#compareBar{position:sticky;bottom:8px;top:8px;z-index:3;background:white;border:1px solid #bdcfc8;border-radius:12px;padding:8px;margin-bottom:12px}
+#compareSheet{width:min(95vw,900px);max-height:90dvh;margin:auto;padding:16px;border:0;border-radius:16px;color:#003e3e}
+#compareSheet::backdrop{background:#002b2bb0}
+#compareSheet div{overflow:auto}
+#compareSheet :is(th,td){min-width:150px;text-align:left;vertical-align:top;border-bottom:1px solid #cededa;padding:10px;overflow-wrap:anywhere}
+#compareSheet th[scope=row]{min-width:90px}
+#compareSheet button,#compareBar button{background:#003e3e;color:white;padding:10px;border-radius:10px;min-height:44px;cursor:pointer}
+#compareBar span{margin-left:8px;font-size:14px}
+.card .pick{display:flex;align-items:center;gap:7px;min-height:44px;color:white;cursor:pointer;font-size:14px}
+.card .pick input{width:18px;height:18px;accent-color:#c1f45a}
+.card .product-specs a{display:inline-block;padding-block:8px}
 </style></head>
 
 <body class="pk-showroom">
@@ -202,7 +214,7 @@
     <div class="shop-heading">
       <div class="shop-intro">
         <h2 id="catalog-title">Product catalogue</h2>
-        <p>Add products to your request, then review quantities and send it to sales.</p>
+        <p>Use + to build a quote. Sales confirms stock, delivery costs and final prices before payment.</p>
       </div>
       <div class="catalog-tools">
         <button class="control-button" id="openControls" type="button" aria-haspopup="dialog" aria-controls="catalogControls">
@@ -231,7 +243,9 @@
         </div>
         <div id="cartNotice" class="cart-notice" role="status"></div>
         <p class="bulk-quote"><a href="request-a-quote.html">Bulk or custom quote</a></p>
-        <div class="grid" id="products"></div>
+        <div id="compareBar" hidden><button type="button" id="showCompare">Compare</button> <button type="button" id="clearCompare">Clear</button><span role="status"></span></div>
+<dialog id="compareSheet" aria-label="Product comparison"><button type="button">Close comparison</button><div></div></dialog>
+<div class="grid" id="products"></div>
         <button class="load-products" id="loadProducts" type="button" aria-controls="products" hidden>Show more products</button>
       </div>
     </div>
@@ -246,7 +260,7 @@
   <section class="contact-panel wrap" id="contact" aria-labelledby="contact-title">
     <div class="sales-card">
       <h2 id="contact-title">Product and quote support</h2>
-      <p class="sales-intro">Ask the PK Greene team about products, stock, quotes or bulk orders.</p>
+      <p class="sales-intro">Ask the PK Green team about products, stock, quotes or bulk orders.</p>
       <a class="whatsapp-action" href="https://wa.me/233533805134" target="_blank" rel="noopener noreferrer">
         <span class="chat-icon" aria-hidden="true"></span>
         <span>WhatsApp</span>
@@ -268,10 +282,7 @@
           <address><strong>CB69 Cowpea Street</strong><br>NDC Junction, Klagon, Lashibi, Tema</address>
         </div>
       </div>
-      <figure class="pickup-map">
-        <iframe title="Map of the Cowpea Street pickup area in Klagon" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0614%2C5.6600%2C-0.0478%2C5.6705&amp;layer=mapnik" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <figcaption>Cowpea Street area map</figcaption>
-      </figure>
+      <div class="pickup-map" style="padding:20px;background:#edf6f1;color:#003e3e"><strong>Plan your pickup</strong><p>Confirm your collection time and ask for the exact location before travelling.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=CB69+Cowpea+Street+Klagon+Tema+Ghana" target="_blank" rel="noopener">Find the address in Google Maps ↗</a></div>
       <div class="map-links">
         <a href="https://www.openstreetmap.org/#map=16/5.66525/-0.05460" target="_blank" rel="noopener noreferrer">Open area map</a>
         <a href="https://wa.me/233533805134?text=Hello%20PK%20GREEN%20SUPPLY%20VENTURE%2C%20please%20share%20the%20exact%20pickup%20pin%20for%20CB69%20Cowpea%20Street%20in%20Klagon." target="_blank" rel="noopener noreferrer">Ask for the exact pin on WhatsApp</a>
@@ -298,7 +309,7 @@
     <label for="controlSort">Sort by</label>
     <select id="controlSort">
       <option value="catalogue">Catalogue order</option>
-      <option value="name-asc">Product name, A to Z</option>
+      <option value="stock">In stock first</option><option value="price">Price, low to high</option><option value="name-asc">Product name, A to Z</option>
       <option value="name-desc">Product name, Z to A</option>
     </select>
     <div class="control-actions">
@@ -324,7 +335,7 @@
 </dialog>
 <script src="catalog.js?v=quote-only-1"></script>
 <script src="product-media.js?v=1"></script>
-<script src="basket.js?v=store-polish-1"></script>
+<script src="basket.js?v=quick-3"></script>
 <script>const publishedProductIds = new Set(products.map(product => product.id));</script>
 <script src="store-service.js?v=1"></script>
 <script>
@@ -363,6 +374,34 @@ function renderPhotoGallery(product, name) {
 
 const priceFormatter = new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS" });
 
+const chosen=new Set();
+const bar=document.getElementById('compareBar'),sheet=document.getElementById('compareSheet');
+function stockText(p){
+  return p.stock===false || p.quantity===0?'Out of stock':Number.isInteger(p.quantity)&&p.quantity>0?p.quantity+' in stock':p.stock===true?'In stock':'Ask about stock';
+}
+function updateCompare(){
+  bar.hidden=!chosen.size;
+  bar.querySelector('span').textContent=chosen.size===1?'Select another product':chosen.size+' of 3 selected';
+  bar.querySelector('button').disabled=chosen.size<2;
+  catalog.querySelectorAll('[data-compare]').forEach(el=>el.disabled=!el.checked&&chosen.size>=3);
+}
+catalog.addEventListener('change',event=>{
+  if(!event.target.matches('[data-compare]'))return;
+  const id=products[Number(event.target.closest('[data-product]').dataset.product)].id;
+  if(event.target.checked)chosen.add(id);else chosen.delete(id);
+  updateCompare();
+});
+document.getElementById('clearCompare').onclick=()=>{chosen.clear();catalog.querySelectorAll('[data-compare]').forEach(el=>el.checked=false);updateCompare()};
+sheet.querySelector('button').onclick=()=>sheet.close();
+document.getElementById('showCompare').onclick=()=>{
+  const table=document.createElement('table'),items=products.filter(p=>chosen.has(p.id));
+  for(const [label,read] of [['Product',p=>p.name],['Brand',p=>p.brand],['Model',p=>p.model],['Price',p=>Number.isFinite(p.price)?priceFormatter.format(p.price):'Quote needed'],['Stock',stockText],['Unit',p=>p.unit],['Specifications',p=>p.specification],['Description',p=>p.description]]){
+    const row=table.insertRow(),head=document.createElement('th');head.scope='row';head.textContent=label;row.append(head);
+    items.forEach(p=>{const cell=document.createElement(label==='Product'?'th':'td');cell.textContent=read(p)||'Ask sales';row.append(cell)});
+  }
+  sheet.querySelector('div').replaceChildren(table);sheet.showModal();
+};
+const hints=document.createElement('datalist');hints.id='pkHints';search.setAttribute('list',hints.id);search.after(hints);
 function productCard(product, index) {
   const name = escapeHtml(product.name);
   const productTitle = publishedProductIds.has(product.id)
@@ -373,8 +412,8 @@ function productCard(product, index) {
         .map(({ type, value }) => type === "currency" ? '<span class="price-currency">' + value + '</span> ' : value)
         .join("") + '</data></p>'
     : '<p class="quote-price">Price on request</p>';
-  const availability = product.stock === true ? "In stock" : product.stock === false ? "Out of stock" : "Confirm availability";
-  const action = product.stock === false
+  const availability = stockText(product);
+  const action = product.stock === false || product.quantity===0
     ? '<button class="add" type="button" disabled>Out of stock</button>'
     : '<button class="add" type="button" aria-label="Add Request for ' + name +
       '" data-add><span class="add-icon" aria-hidden="true"></span><span data-add-label>Add Request</span></button>';
@@ -387,21 +426,24 @@ function productCard(product, index) {
     '</div><div class="body"><div class="signature-meta"><p class="brand-model">' + escapeHtml(model || '') + '</p><div class="stock ' + (product.stock === true ? 'in' : product.stock === false ? 'out' : '') + '">' + availability + '</div></div><h3>' + productTitle +
     '</h3><details class="product-specs"><summary>Details &amp; specifications</summary><dl>' + facts + '</dl>' +
     (product.specificationSource ? '<p><a href="' + escapeHtml(product.specificationSource) + '" target="_blank" rel="noopener noreferrer">Product specifications source</a></p>' : '') +
-    '</details><div class="card-footer"><div class="price-panel">' + price + '</div>' + action + '</div></div></article>';
+    '<a target="_blank" rel="noopener" href="https://wa.me/233533805134?text='+encodeURIComponent('Please confirm price, availability, exact configuration, delivery time and applicable warranty for '+product.name+' ('+product.id+').')+'">Ask sales about this item ↗</a></details><label class="pick"><input type="checkbox" data-compare '+(chosen.has(product.id)?'checked':'')+'>Compare</label><div class="card-footer"><div class="price-panel">' + price + '</div>' + action + '</div></div></article>';
 }
 
 function render({ append = false } = {}) {
+  hints.replaceChildren(...products.filter(p=>category==='All'||category===p.category).map(p=>new Option(p.name,p.name)));
+  queueMicrotask(updateCompare);
   const query = search.value.trim().toLowerCase();
   const items = products.map((product, index) => ({product, index})).filter(({product}) =>
     (category === "All" || product.category === category) &&
-    [product.name, product.description, product.category, product.brand, product.model, product.specification]
-      .join(" ").toLowerCase().includes(query));
-  if (sortOrder !== "catalogue") {
+    query.split(/\s+/).every(term=>[product.name,product.description,product.category,product.brand,product.model,product.specification].join(' ').toLowerCase().includes(term)));
+  if(sortOrder==='price')items.sort((a,b)=>(a.product.price??Infinity)-(b.product.price??Infinity));
+  else if(sortOrder==='stock')items.sort((a,b)=>Number(b.product.stock===true)-Number(a.product.stock===true));
+  else if (sortOrder !== "catalogue") {
     const direction = sortOrder === "name-asc" ? 1 : -1;
     items.sort((first, second) => direction * nameOrder.compare(first.product.name, second.product.name));
   }
   document.querySelector("#resultCount").textContent = items.length + (items.length === 1 ? " product" : " products");
-  document.querySelector("#sortSummary").textContent = { catalogue: "", "name-asc": "Name A to Z", "name-desc": "Name Z to A" }[sortOrder];
+  document.querySelector("#sortSummary").textContent = { catalogue: "", stock:"In stock first",price:"Price, low to high", "name-asc": "Name A to Z", "name-desc": "Name Z to A" }[sortOrder];
   const firstIndex = append ? catalog.children.length : 0;
   const cards = items.slice(firstIndex, visibleCount).map(({product, index}) => productCard(product, index)).join("");
   if (append) {
