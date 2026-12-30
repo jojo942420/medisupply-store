@@ -257,6 +257,7 @@
     <a href="medical-supply-buying-guide.html">Buying guide</a>
     <a href="products/index.html">Product directory</a>
   </nav>
+  <details class="wrap" style="margin-block:24px;padding:18px;border:1px solid #c9dfd7;border-radius:14px;color:#003e3e"><summary style="cursor:pointer;font-weight:700">Warranty, servicing and returns</summary><p>Before you accept a quote, ask for written confirmation of the warranty provider, coverage period, included accessories, return conditions and any service costs for your exact model.</p><p>For an existing purchase, have your order reference and model ready. Ask sales to confirm the next steps before shipping equipment back.</p><a href="https://wa.me/233533805134?text=Please%20confirm%20warranty%20and%20return%20terms%20for%20my%20item." target="_blank" rel="noopener">Ask PK Green on WhatsApp ↗</a> · <a href="tel:+233502113175">050 211 3175</a></details>
   <section class="contact-panel wrap" id="contact" aria-labelledby="contact-title">
     <div class="sales-card">
       <h2 id="contact-title">Product and quote support</h2>
@@ -395,7 +396,7 @@ document.getElementById('clearCompare').onclick=()=>{chosen.clear();catalog.quer
 sheet.querySelector('button').onclick=()=>sheet.close();
 document.getElementById('showCompare').onclick=()=>{
   const table=document.createElement('table'),items=products.filter(p=>chosen.has(p.id));
-  for(const [label,read] of [['Product',p=>p.name],['Brand',p=>p.brand],['Model',p=>p.model],['Price',p=>Number.isFinite(p.price)?priceFormatter.format(p.price):'Quote needed'],['Stock',stockText],['Unit',p=>p.unit],['Specifications',p=>p.specification],['Description',p=>p.description]]){
+  for(const [label,read] of [['Product',p=>p.name],['Brand',p=>p.brand],['Model',p=>p.model],['Price',p=>Number.isFinite(p.price)?priceFormatter.format(p.price):'Quote needed'],['Stock',stockText],['Unit',p=>Number.isFinite(Number(p.unit))?'':p.unit],['Specifications',p=>p.specification],['Description',p=>p.description]]){
     const row=table.insertRow(),head=document.createElement('th');head.scope='row';head.textContent=label;row.append(head);
     items.forEach(p=>{const cell=document.createElement(label==='Product'?'th':'td');cell.textContent=read(p)||'Ask sales';row.append(cell)});
   }
@@ -420,7 +421,7 @@ function productCard(product, index) {
   const known = value => value && !/to confirm|^unknown$|^n\/a$/i.test(value);
   const badge = known(product.brand) ? '<span class="maker">' + escapeHtml(product.brand) + '</span>' : '';
   const model = known(product.model) ? product.model : product.category;
-  const facts = [['Category',product.category],['Model',product.model],['Unit',product.unit],['Description',product.description],['Specifications',product.specification]]
+  const facts = [['Category',product.category],['Model',product.model],['Unit',Number.isFinite(Number(product.unit))?'':product.unit],['Description',product.description],['Specifications',product.specification]]
     .filter(([,value]) => known(value)).map(([key,value]) => '<div><dt>'+key+'</dt><dd>'+escapeHtml(String(value))+'</dd></div>').join('');
   return '<article class="card" data-product="' + index + '" data-view="0"><div class="signature-media">' + renderPhotoGallery(product, name) + badge +
     '</div><div class="body"><div class="signature-meta"><p class="brand-model">' + escapeHtml(model || '') + '</p><div class="stock ' + (product.stock === true ? 'in' : product.stock === false ? 'out' : '') + '">' + availability + '</div></div><h3>' + productTitle +
