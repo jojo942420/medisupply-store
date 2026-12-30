@@ -28,26 +28,47 @@ panel.innerHTML=`<style>
 <form method="post"><label>Email address<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="current-password"></label>
 <label hidden id="repeatField">Repeat password<input type="password" name="again" autocomplete="new-password"></label>
-<p id="joinNote" hidden>Choose 15–128 characters and save your password. After signing in, create a recovery code. It is required to reset your password. Email is a sign-in name only. No previous purchases are linked.</p>
+<div id="signupMail" hidden><p>Verify your email to receive order confirmations.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>Choose 15–128 characters and save your password. After signing in, create a recovery code. It is required to reset your password. No previous purchases are linked.</p>
 <p>Optional. Signing in saves encrypted links for new online orders at this store. Anyone with your password can open them. The session lasts one hour in this tab. For a shared device, use guest checkout.</p>
 <button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button> <button type="button" id="resetStart">Forgot password?</button></form>
 <form method="post" id="recovery" hidden>
-<p>Use a recovery code you saved while signed in. Email recovery is not available. Without a saved code, your encrypted history cannot be recovered.</p>
+<p>Use a recovery code you saved while signed in. Verified accounts also need a code sent by email. Without a saved code, your encrypted history cannot be recovered.</p>
 <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
 <label>Recovery code<input type="password" name="code" autocomplete="off" required maxlength="48"></label>
 <label>New password (15–128 characters)<input name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
 <label>Repeat new password<input name="again" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
-<button type="submit">Reset password</button><button id="resetCancel" type="button">Back to sign in</button></form>
+<div id="resetMail" hidden><p>Confirm your password reset by email.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><button type="submit">Reset password</button><button id="resetCancel" type="button">Back to sign in</button></form>
 <section hidden><p>New orders placed while signed in appear here. Guest orders and WhatsApp conversations are separate.</p>
-<div id="historyList"></div><button id="older">Older</button> <button id="newer">Newer</button>
+<form id="legacyMail" hidden><div id="legacyBox" hidden><p>Verify your email for order confirmations.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><button>Verify email</button></form><div id="historyList"></div><button id="older">Older</button> <button id="newer">Newer</button>
 <hr><button id="backup">Create recovery code</button>
 <p>Save the code in a password manager. It appears once and lets you reset your password and unlock orders. Never share it.</p>
 <code id="backupCode" style="overflow-wrap:anywhere;user-select:all"></code>
 <hr><button id="signOut">Sign out</button> <button id="eraseAccount">Delete account</button></section>
 <p role="status"></p>`;
 document.body.append(panel);
-const $=q=>panel.querySelector(q), form=$('form'),message=$('[role=status]'),section=$('section'),submit=$('[type=submit]'),enc=new TextEncoder();
+const $=q=>panel.querySelector(q), form=$('form'),message=$('p[role=status]'),section=$('section'),submit=$('[type=submit]'),enc=new TextEncoder();
 const encode=data=>btoa(String.fromCharCode(...new Uint8Array(data))),decode=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+function toggleCode(box,visible){
+ box.hidden=!visible;const input=box.querySelector('input');input.disabled=!visible;input.required=visible;
+ input.value='';box.querySelector('small').textContent=''
+}
+panel.querySelectorAll('[data-send]').forEach(btn=>btn.onclick=async()=>{
+ const f=btn.form,field=f.elements.email,email=field?field.value:session()?.email;
+ if(field&&!field.reportValidity())return;
+ const status=btn.parentElement.querySelector('small');
+ btn.disabled=true;status.textContent='Sending…';
+ try{
+ await post('code',{email,purpose:f.id==='recovery'?'reset':'verify'});
+ status.textContent='Check your inbox. The code expires in 10 minutes.';
+ btn.textContent='Resend code';btn.parentElement.querySelector('input').focus();
+ setTimeout(()=>btn.disabled=false,60000)
+ }catch(e){status.textContent=e.message;btn.disabled=false}
+});
+$('#legacyMail').onsubmit=async e=>{
+ e.preventDefault();const s=session();if(!s)return;
+ try{await post('verify',{email:s.email,otp:e.target.elements.otp.value},s);await show();message.textContent='Email verified.'}
+ catch(err){message.textContent=err.message}
+};
 let join=false,offset=0,seq=0;
 function session(){
  try{const v=JSON.parse(sessionStorage.getItem(keyName));if(v?.expiry>Date.now())return v;sessionStorage.removeItem(keyName)}catch{}
@@ -61,7 +82,7 @@ async function post(path,data={},s=null){
  const response=await fetch(api+'/'+path,{method:'POST',headers:{'content-type':'application/json',...(s?{Authorization:'Bearer '+s.token}:{})},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(16000)});
  if(!response.ok){
  if(s&&response.status===401&&session()?.token===s.token)clear();
- throw Error(response.status===429?'Too many attempts. Try again in 15 minutes.':response.status===401?s?'Session expired. Please sign in.':'Unable to sign in or register. Check your details or try signing in.':'Service unavailable. Please retry.');
+ throw Error(response.status===422?'Email code invalid or expired. Request a new code.':response.status===429?'Too many attempts. Try again in 15 minutes.':response.status===401?s?'Session expired. Please sign in.':'Unable to sign in or register. Check your details or try signing in.':'Service unavailable. Please retry.');
  }
  return response.json()
 }
@@ -77,7 +98,7 @@ window.saveCustomerOrder=async(value,reference)=>{
  if(!urlFor(value))throw Error();
  const iv=crypto.getRandomValues(new Uint8Array(12)),data=enc.encode(JSON.stringify([value,String(reference).slice(0,60)]));
  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},await importKey(s),data);
- await post('save',{record:encode([...iv,...new Uint8Array(ciphertext)])},s);
+ await post('save',{email:s.email,order:value,record:encode([...iv,...new Uint8Array(ciphertext)])},s);
  }catch{const note=document.createElement('p');note.textContent='Your order was received, but account history could not be updated. Keep your private receipt or tracking link.';note.setAttribute('role','alert');(document.querySelector('dialog[open]')||document.getElementById('orderSent')||document.body).prepend(note)}
 };
 async function show(){
@@ -88,7 +109,8 @@ async function show(){
  trigger.textContent='My orders';message.textContent='Loading orders…';
  $('#older').hidden=$('#newer').hidden=true;
  try{
- const {entries}=await post('history',{offset},s),key=await importKey(s);
+ const {entries,verified}=await post('history',{offset},s),key=await importKey(s);
+ $('#legacyMail').hidden=verified||!s.email;toggleCode($('#legacyBox'),!verified&&!!s.email);
  const list=document.createDocumentFragment();
  for(const entry of entries.slice(0,20)){
  try{
@@ -107,7 +129,7 @@ trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();show()};
 $('#closeAccount').onclick=()=>panel.close();
 panel.onclose=()=>{seq++;form.reset();$('#historyList').replaceChildren()};
 $('#switchAccount').onclick=()=>{
- join=!join;$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
+ join=!join;toggleCode($('#signupMail'),join);$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
  form.elements.password.autocomplete=join?'new-password':'current-password';
  submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';form.reset();show()
 };
@@ -130,7 +152,7 @@ async function unwrap(data,key){
  return encode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},await importKey({key}),bytes.slice(12)))
 }
 const recovery=$('#recovery'),backup=$('#backupCode');
-function cancelRecovery(){recovery.reset();recovery.hidden=true;backup.textContent='';form.hidden=!!session();message.textContent=''}
+function cancelRecovery(){toggleCode($('#resetMail'),false);recovery.reset();recovery.hidden=true;backup.textContent='';form.hidden=!!session();message.textContent=''}
 panel.addEventListener('close',cancelRecovery);
 $('#resetStart').onclick=()=>{form.hidden=true;recovery.hidden=false;message.textContent='';recovery.elements.email.focus()};
 $('#resetCancel').onclick=cancelRecovery;
@@ -153,8 +175,11 @@ recovery.onsubmit=async e=>{
  try{
  const auth={email,proof:await proof(code)};
  const response=await post('recover',auth);
+ if(response.verified&&$('#resetMail').hidden){
+ toggleCode($('#resetMail'),true);message.textContent='Enter the emailed code, then select Reset password again.';await $('#resetMail').querySelector('button').onclick();return
+ }
  const master=await unwrap(response.backup,code),salt=randomHex(24);
- await post('reset',{...auth,password,salt,wrapped:await wrap(master,await passwordKey(password,salt))});
+ await post('reset',{...auth,otp:fields.otp.value,password,salt,wrapped:await wrap(master,await passwordKey(password,salt))});
  cancelRecovery();message.textContent='Password changed. Sign in and create a fresh recovery code.';
  }catch{message.textContent='Reset not confirmed. Check your email address and unused recovery code, or try again later.'}
  finally{btn.disabled=false}
@@ -166,11 +191,11 @@ form.onsubmit=async e=>{
  submit.disabled=$('#switchAccount').disabled=true;message.textContent='Please wait…';
  try{
  sessionStorage.setItem(keyName+'.test','1');sessionStorage.removeItem(keyName+'.test');
- const {token,salt,wrapped}=await post(join?'join':'login',{email,password});
+ const {token,salt,wrapped}=await post(join?'join':'login',{email,password,otp:form.elements.otp.value});
  const root=await passwordKey(password,salt);
  const key=wrapped?await unwrap(wrapped,root):root;
  if(!panel.open){await post('logout',{},{token});return}
- sessionStorage.setItem(keyName,JSON.stringify({token,key,expiry:Date.now()+3540000}));form.reset();offset=0;await show()
+ sessionStorage.setItem(keyName,JSON.stringify({token,key,email,expiry:Date.now()+3540000}));form.reset();offset=0;await show()
  }catch(e){message.textContent=e.message}finally{submit.disabled=$('#switchAccount').disabled=false}
 };
 $('#older').onclick=()=>{offset+=20;show()};$('#newer').onclick=()=>{offset=Math.max(0,offset-20);show()};
