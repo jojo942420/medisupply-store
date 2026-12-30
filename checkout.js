@@ -261,6 +261,7 @@ dek450CatalogReady.then(() => {
       const invoice = byId("invoiceLink");
       invoice.hidden = !result.invoiceUrl;
       if (result.invoiceUrl) invoice.href = result.invoiceUrl;
+      void window.saveCustomerOrder?.(result.invoiceUrl,result.id);
       byId("invoiceStatus").textContent = result.invoiceUrl
         ? "Your pro forma invoice is ready to view."
         : "Sales will confirm your invoice when they reach out.";
