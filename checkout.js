@@ -82,7 +82,7 @@ dek450CatalogReady.then(() => {
       name.textContent = product.name;
       info.append(name);
       const pricing=document.createElement('p');
-      pricing.textContent=Number.isFinite(product.price)?'GH₵ '+product.price.toFixed(2)+' per '+(product.unit||'item'):'Quote needed';
+      pricing.textContent=Number.isFinite(product.price)?'GH₵ '+product.price.toFixed(2)+(product.unit && !Number.isFinite(Number(product.unit))?' per '+product.unit:''):'Quote needed';
       info.append(pricing);
       if (product.category === "Biomedical equipment") {
         const lead = document.createElement("p");
