@@ -48,20 +48,20 @@ body:has(#customerPanel[open]){overflow:hidden}
 <form method="post"><label>Email address<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required minlength="6" maxlength="128" autocomplete="current-password"></label>
 <label hidden id="repeatField">Confirm password<input type="password" name="again" minlength="6" maxlength="15" autocomplete="new-password"></label>
-<div id="signupMail" hidden><p>Verify your email for ${pk?'quote updates':'order confirmations'}.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>After signing in, save a recovery code. You’ll need it to reset your password. Only new activity will appear here.</p>
-<p>Sign in to save new ${pk?'quote requests and invoices':'orders for tracking'}. You can also continue as a guest.<details><summary>Using a shared device?</summary>Use guest access. Your session lasts one hour in this tab. Keep your password private.</details></p>
+<div id="signupMail" hidden><p>Verify your email for ${pk?'quote updates':'order confirmations'}.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>Save a recovery code after sign-in. You need it to reset your password. Only new activity appears.</p>
+<p>Sign in to save ${pk?'quotes and invoices':'orders'} or continue as a guest.<details><summary>Using a shared device?</summary>Choose guest access. Sign-in lasts one hour in this tab.</details></p>
 <button type="button" id="resetStart">Forgot password?</button><button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button></form>
 <form method="post" id="recovery" hidden>
-<p>Enter your saved recovery code. If you verified your email, we’ll also send a code there. Without your recovery code, we cannot restore your history.</p>
+<p>Enter your recovery code. Verified emails also get a code. Without your recovery code, history is lost.</p>
 <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
 <label>Recovery code<input type="password" name="code" autocomplete="off" required maxlength="48"></label>
 <label>New password (6–15 characters)<input name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="15"></label>
 <label>Repeat new password<input name="again" type="password" autocomplete="new-password" required minlength="6" maxlength="15"></label>
 <div id="resetMail" hidden><p>Confirm your password reset by email.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><button type="submit">Reset password</button><button id="resetCancel" type="button">Back to sign in</button></form>
-<section hidden><p>New orders placed while signed in appear here. Guest orders and WhatsApp conversations are separate.</p>
+<section hidden><p>Only orders made while signed in appear here. Guest orders and WhatsApp chats stay separate.</p>
 <form id="legacyMail" hidden><div id="legacyBox" hidden><p>Verify your email for order confirmations.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><button>Verify email</button></form><div id="historyList"></div><button id="older">Older</button> <button id="newer">Newer</button>
 <hr><button id="backup">Create recovery code</button>
-<p>Save the code in a password manager. It appears once and lets you reset your password and unlock orders. Never share it.</p>
+<p>Save this code privately. It appears once. You need it to reset your password.</p>
 <code id="backupCode" style="overflow-wrap:anywhere;user-select:all"></code>
 <hr><button id="signOut">Sign out</button> <button id="eraseAccount">Delete account</button></section>
 <p role="status"></p>`;
@@ -102,7 +102,7 @@ async function post(path,data={},s=null){
  const response=await fetch(api+'/'+path,{method:'POST',headers:{'content-type':'application/json',...(s?{Authorization:'Bearer '+s.token}:{})},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(16000)});
  if(!response.ok){
  if(s&&response.status===401&&session()?.token===s.token)clear();
- throw Error(response.status===422?'Email code invalid or expired. Request a new code.':response.status===429?'Too many attempts. Try again in 15 minutes.':response.status===401?s?'Session expired. Please sign in.':'Unable to sign in or register. Check your details or try signing in.':'Service unavailable. Please retry.');
+ throw Error(response.status===422?'Invalid or expired code. Request another.':response.status===429?'Too many attempts. Try again in 15 minutes.':response.status===401?s?'Session expired. Please sign in.':'Check your details or try signing in.':'Service unavailable. Please retry.');
  }
  return response.json()
 }
@@ -119,7 +119,7 @@ window.saveCustomerOrder=async(value,reference)=>{
  const iv=crypto.getRandomValues(new Uint8Array(12)),data=enc.encode(JSON.stringify([value,String(reference).slice(0,60)]));
  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},await importKey(s),data);
  await post('save',{email:s.email,order:value,record:encode([...iv,...new Uint8Array(ciphertext)])},s);
- }catch{const note=document.createElement('p');note.textContent='Your order was received, but account history could not be updated. Keep your private receipt or tracking link.';note.setAttribute('role','alert');(document.querySelector('dialog[open]')||document.getElementById('orderSent')||document.body).prepend(note)}
+ }catch{const note=document.createElement('p');note.textContent='Order received. History unavailable. Keep your receipt or tracking link private.';note.setAttribute('role','alert');(document.querySelector('dialog[open]')||document.getElementById('orderSent')||document.body).prepend(note)}
 };
 async function show(){
  const s=session(),id=++seq;
@@ -147,7 +147,7 @@ async function show(){
 }
 trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();panel.scrollTop=0;show()};
 $('#closeAccount').onclick=()=>panel.close();
-const hint=document.createElement('small');hint.hidden=true;hint.textContent='Use 6–15 characters. For better security, choose a unique password of 12–15 characters.';form.elements.password.before(hint);
+const hint=document.createElement('small');hint.hidden=true;hint.textContent='Use 6–15 characters.';form.elements.password.before(hint);
 for(const f of [form,$('#recovery')]){
  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='Show passwords';
  const fields=[f.elements.password,f.elements.again];
@@ -157,7 +157,7 @@ for(const f of [form,$('#recovery')]){
  f.elements.again.closest('label').after(toggle);f.addEventListener('reset',()=>visibility(false));
 }
 const feedback=document.createElement('details');
-feedback.innerHTML='<summary style="cursor:pointer;padding:14px 0">Review a completed purchase</summary><p>Send a rating out of five and your comments to staff on WhatsApp. Staff must confirm the purchase and get your permission before publishing an anonymous review. Keep private links, codes and health information out of your message.</p>';
+feedback.innerHTML='<summary style="cursor:pointer;padding:14px 0">Review a completed purchase</summary><p>Send a rating out of 5 and a comment on WhatsApp. We verify purchases and ask before posting anonymously. Omit private links, codes and health details.</p>';
 const contact=document.createElement('a');contact.target='_blank';contact.rel='noopener noreferrer';contact.textContent='Share feedback with staff';
 contact.href='https://wa.me/233533805134?text='+encodeURIComponent('I would like to review a completed purchase at '+(pk?'PK Green Supply Venture':'DEK450 Pharmacy')+'. Please verify my purchase privately before requesting permission to publish.');
 feedback.append(contact);$('#historyList').after(feedback);
@@ -209,7 +209,7 @@ $('#resetStart').onclick=()=>{form.hidden=true;recovery.hidden=false;$('#custome
 $('#resetCancel').onclick=()=>{cancelRecovery();show()};
 $('#backup').onclick=async()=>{
  const s=session();if(!s)return;
- if(!confirm('Create a single-use recovery code? Any previous recovery code will stop working.'))return;
+ if(!confirm('Replace your old code with a single-use code?'))return;
  const code=encode(crypto.getRandomValues(new Uint8Array(32)));
  $('#backup').disabled=true;
  try{
@@ -227,12 +227,12 @@ recovery.onsubmit=async e=>{
  const auth={email,proof:await proof(code)};
  const response=await post('recover',auth);
  if(response.verified&&$('#resetMail').hidden){
- toggleCode($('#resetMail'),true);message.textContent='Enter the emailed code, then select Reset password again.';await $('#resetMail').querySelector('button').onclick();return
+ toggleCode($('#resetMail'),true);message.textContent='Enter the email code and tap Reset password.';await $('#resetMail').querySelector('button').onclick();return
  }
  const master=await unwrap(response.backup,code),salt=randomHex(24);
  await post('reset',{...auth,otp:fields.otp.value,password,salt,wrapped:await wrap(master,await passwordKey(password,salt))});
- cancelRecovery();$('#customerTitle').textContent='Sign in to your account';message.textContent='Password changed. Sign in and create a fresh recovery code.';
- }catch{message.textContent='Reset not confirmed. Check your email address and unused recovery code, or try again later.'}
+ cancelRecovery();$('#customerTitle').textContent='Sign in to your account';message.textContent='Password updated. Sign in and save a new recovery code.';
+ }catch{message.textContent='Check your email and unused recovery code. Try again.'}
  finally{btn.disabled=false}
 };
 form.onsubmit=async e=>{
