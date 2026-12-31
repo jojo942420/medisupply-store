@@ -174,7 +174,7 @@ dek450CatalogReady.then(() => {
       [delivery ? "Delivery address" : "Pickup location", delivery
         ? [[customer.address, customer.city, customer.region].join(", "), customer.directions].filter(Boolean).join("\n")
         : "PK GREEN SUPPLY VENTURE\nNDC Junction, Cowpea Street, CB69\nKlagon, Lashibi, Tema"],
-      ["Order notes", customer.notes],
+      ["Quote notes", customer.notes],
     ];
     for (const [label, value] of rows) {
       if (!value) continue;
@@ -269,7 +269,7 @@ dek450CatalogReady.then(() => {
       byId("orderSentHeading").focus();
     } catch (issue) {
       byId("sendStatus").textContent = issue.name === "TypeError" || issue.name === "TimeoutError"
-        ? "We couldn’t confirm receipt. Tap Send order request again to check, or contact sales."
+        ? "We couldn’t confirm receipt. Tap Send quote request again to check, or contact sales."
         : issue.message;
     } finally {
       sending = false;
