@@ -196,7 +196,7 @@ dek450CatalogReady.then(() => {
       /^0\d{9}$/.test(digits) || /^233\d{9}$/.test(digits) ||
       (value.startsWith("+") && /^[1-9]\d{7,14}$/.test(digits))
     );
-    phone.setCustomValidity(!value || valid ? "" : "Enter a Ghana WhatsApp number or include + and the country code.");
+    phone.setCustomValidity(!value || valid ? "" : "Use a Ghana number or include + and country code.");
   }
   phone.addEventListener("input", validatePhone);
   form.addEventListener("input", hideReview);
@@ -264,12 +264,12 @@ dek450CatalogReady.then(() => {
       void window.saveCustomerOrder?.(result.invoiceUrl,result.id);
       byId("invoiceStatus").textContent = result.invoiceUrl
         ? "Your pro forma invoice is ready to view."
-        : "Sales will confirm your invoice when they reach out.";
+        : "Sales will confirm your invoice.";
       byId("orderSent").hidden = false;
       byId("orderSentHeading").focus();
     } catch (issue) {
       byId("sendStatus").textContent = issue.name === "TypeError" || issue.name === "TimeoutError"
-        ? "We couldn’t confirm receipt. Tap Send quote request again to check, or contact sales."
+        ? "Request unconfirmed. Tap Send quote request again or contact sales."
         : issue.message;
     } finally {
       sending = false;
