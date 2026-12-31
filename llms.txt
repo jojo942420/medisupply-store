@@ -1,0 +1,17 @@
+# PK Green Supply Venture
+
+> Medical supplies in Ghana. Contact sales for current stock, pricing, warranties and delivery.
+
+## Public pages
+
+- [Medical Supplies in Ghana | PK Green Supply Venture](https://pkgreene.com/): Request quotes for medical supplies, clinical disposables and biomedical equipment in Ghana. Browse the catalog or arrange pickup in Klagon, Tema.
+- [Product Catalogue | PK Green Supply Venture](https://pkgreene.com/products/index.html): Browse products from PK Green Supply Venture and find details, availability enquiries and contact information.
+- [Request a Medical Supplies Quote | PK Green Supply Venture](https://pkgreene.com/request-a-quote.html): Get a quote for clinical disposables, diagnostic kits or biomedical equipment. Check stock with our Tema sales team and arrange pickup in Klagon.
+- [Medical Supply Ordering Checklist for Clinics in Ghana](https://pkgreene.com/medical-supply-buying-guide.html): A practical procurement checklist for medical supply quotes, from pack sizes and model numbers to lead times and delivery details.
+- [Medical Supplies in Ghana | PK Green](https://pkgreene.com/medical-supplies.html): Request quotes for clinics, wards and healthcare facilities. Arrange pickup in Klagon, Tema, or ask sales about delivery.
+- [Clinical Disposables in Ghana | PK Green](https://pkgreene.com/clinical-disposables.html): Browse routine disposables and request a quote. Confirm pack sizes, stock and delivery or pickup with PK Green sales.
+- [Laboratory and Biomedical Equipment in Ghana | PK Green](https://pkgreene.com/laboratory-equipment.html): Request a model-specific quote for laboratory and biomedical equipment. Confirm configuration, availability and lead times with PK Green sales.
+
+## Sitemap
+
+- [Public URLs](https://pkgreene.com/sitemap.xml)
