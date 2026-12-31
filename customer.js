@@ -43,16 +43,16 @@ body:has(#customerPanel[open]){overflow:hidden}
 #customerPanel[open]{animation:accountSlide .24s ease-out}
 @keyframes accountSlide{from{transform:translateX(100%)}to{transform:translateX(0)}}}
 </style>
-<div class="accountBar"><button id="closeAccount" aria-label="Back to shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>${pk?'PK Green':'Dek450 Pharmacy'}</div>
+<div class="accountBar"><button id="closeAccount" aria-label="Back to shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>${pk?'PK Green Supply Venture':'DEK450 Pharmacy'}</div>
 <h2 id="customerTitle">Customer account</h2>
 <form method="post"><label>Email address<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="current-password"></label>
-<label hidden id="repeatField">Repeat password<input type="password" name="again" autocomplete="new-password"></label>
-<div id="signupMail" hidden><p>Verify your email to receive order confirmations.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>Choose 15–128 characters and save your password. After signing in, create a recovery code. It is required to reset your password. No previous purchases are linked.</p>
-<p>Optional. Signing in saves encrypted links for new online orders at this store. Anyone with your password can open them. The session lasts one hour in this tab. For a shared device, use guest checkout.</p>
+<label hidden id="repeatField">Confirm password<input type="password" name="again" autocomplete="new-password"></label>
+<div id="signupMail" hidden><p>Verify your email for ${pk?'quote updates':'order confirmations'}.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>After signing in, save a recovery code. You’ll need it to reset your password. Only new activity will appear here.</p>
+<p>Sign in to save new ${pk?'quote requests and invoices':'orders for tracking'}. You can also continue as a guest.<details><summary>Using a shared device?</summary>Use guest access. Your session lasts one hour in this tab. Keep your password private.</details></p>
 <button type="button" id="resetStart">Forgot password?</button><button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button></form>
 <form method="post" id="recovery" hidden>
-<p>Use a recovery code you saved while signed in. Verified accounts also need a code sent by email. Without a saved code, your encrypted history cannot be recovered.</p>
+<p>Enter your saved recovery code. If you verified your email, we’ll also send a code there. Without your recovery code, we cannot restore your history.</p>
 <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
 <label>Recovery code<input type="password" name="code" autocomplete="off" required maxlength="48"></label>
 <label>New password (15–128 characters)<input name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
@@ -123,7 +123,7 @@ window.saveCustomerOrder=async(value,reference)=>{
 };
 async function show(){
  const s=session(),id=++seq;
- form.hidden=!!s;section.hidden=!s;$('#customerTitle').textContent=s?'Order history':join?'Create account':'Sign in to your account';
+ form.hidden=!!s;section.hidden=!s;$('#customerTitle').textContent=s?(pk?'Quotes and invoices':'Order history'):join?'Create account':'Sign in to your account';
  $('#historyList').replaceChildren();message.textContent='';
  if(!s){trigger.textContent='My account';return}
  trigger.textContent='My orders';message.textContent='Loading orders…';
@@ -141,17 +141,47 @@ async function show(){
  }catch{list.append('One receipt could not be opened.')}
  }
  if(id!==seq||s.token!==session()?.token)return;
- $('#historyList').append(list);message.textContent=entries.length?'':'No saved orders yet.';
+ $('#historyList').append(list);message.textContent=entries.length?'':pk?'No saved requests yet.':'No saved orders yet.';
  $('#older').hidden=entries.length<=20;$('#newer').hidden=!offset;
  }catch(e){message.textContent=e.message}
 }
 trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();panel.scrollTop=0;show()};
 $('#closeAccount').onclick=()=>panel.close();
+const hint=document.createElement('small');hint.hidden=true;hint.textContent='Use 15–128 characters. Try a few unrelated words.';form.elements.password.before(hint);
+for(const f of [form,$('#recovery')]){
+ const toggle=document.createElement('button');toggle.type='button';toggle.textContent='Show passwords';
+ const fields=[f.elements.password,f.elements.again];
+ function visibility(on){for(const el of fields)el.type=on?'text':'password';toggle.textContent=on?'Hide passwords':'Show passwords';toggle.setAttribute('aria-pressed',String(on))}
+ toggle.onclick=()=>visibility(fields[0].type==='password');
+ toggle.style.cssText='border:none;padding:0;align-self:flex-start;color:var(--link);text-decoration:underline';
+ f.elements.again.closest('label').after(toggle);f.addEventListener('reset',()=>visibility(false));
+}
+const feedback=document.createElement('details');
+feedback.innerHTML='<summary style="cursor:pointer;padding:14px 0">Review a completed purchase</summary><p>Send a rating out of five and your comments to staff on WhatsApp. Staff must confirm the purchase and get your permission before publishing an anonymous review. Keep private links, codes and health information out of your message.</p>';
+const contact=document.createElement('a');contact.target='_blank';contact.rel='noopener noreferrer';contact.textContent='Share feedback with staff';
+contact.href='https://wa.me/233533805134?text='+encodeURIComponent('I would like to review a completed purchase at '+(pk?'PK Green Supply Venture':'DEK450 Pharmacy')+'. Please verify my purchase privately before requesting permission to publish.');
+feedback.append(contact);$('#historyList').after(feedback);
+const footer=document.querySelector('footer.simple-footer,footer.site-footer');
+if(footer){
+ const reviews=document.createElement('section');
+ reviews.style.cssText='max-width:1150px;margin:24px auto;padding:20px;color:#163835;background:#f5f8f7;border-radius:12px';
+ const invite=feedback.cloneNode(true);
+ invite.querySelector('summary').textContent='Review your purchase';
+ reviews.append(invite);footer.before(reviews);
+ fetch('/approved-reviews.json',{credentials:'omit'}).then(r=>r.ok?r.json():[]).then(rows=>{
+   const approved=rows.filter(r=>r?.purchaseVerified===true&&r.publicationConsent===true&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&typeof r.comment==='string'&&r.comment.trim());
+   if(!approved.length)return;
+   const title=document.createElement('h2');title.textContent='Verified customer reviews';reviews.prepend(title);
+   for(const r of approved.slice(0,6)){
+     const quote=document.createElement('blockquote');quote.textContent=r.rating+'/5 · '+r.comment;invite.before(quote);
+   }
+ }).catch(()=>{});
+}
 panel.onclose=()=>{seq++;form.reset();$('#historyList').replaceChildren()};
 $('#switchAccount').onclick=()=>{
- join=!join;toggleCode($('#signupMail'),join);$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
+ join=!join;hint.hidden=!join;toggleCode($('#signupMail'),join);$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
  form.elements.password.autocomplete=join?'new-password':'current-password';
- submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';form.reset();show();panel.scrollTop=0;form.elements.email.focus({preventScroll:true})
+ submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';const address=form.elements.email.value;form.reset();form.elements.email.value=address;show();panel.scrollTop=0;form.elements.email.focus({preventScroll:true})
 };
 const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
 async function proof(code){
