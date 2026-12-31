@@ -46,8 +46,8 @@ body:has(#customerPanel[open]){overflow:hidden}
 <div class="accountBar"><button id="closeAccount" aria-label="Back to shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>${pk?'PK Green Supply Venture':'DEK450 Pharmacy'}</div>
 <h2 id="customerTitle">Customer account</h2>
 <form method="post"><label>Email address<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
-<label>Password<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="current-password"></label>
-<label hidden id="repeatField">Confirm password<input type="password" name="again" autocomplete="new-password"></label>
+<label>Password<input name="password" type="password" required minlength="6" maxlength="128" autocomplete="current-password"></label>
+<label hidden id="repeatField">Confirm password<input type="password" name="again" minlength="6" maxlength="15" autocomplete="new-password"></label>
 <div id="signupMail" hidden><p>Verify your email for ${pk?'quote updates':'order confirmations'}.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><p id="joinNote" hidden>After signing in, save a recovery code. You’ll need it to reset your password. Only new activity will appear here.</p>
 <p>Sign in to save new ${pk?'quote requests and invoices':'orders for tracking'}. You can also continue as a guest.<details><summary>Using a shared device?</summary>Use guest access. Your session lasts one hour in this tab. Keep your password private.</details></p>
 <button type="button" id="resetStart">Forgot password?</button><button type="submit">Sign in</button><button type="button" id="switchAccount">Create account</button></form>
@@ -55,8 +55,8 @@ body:has(#customerPanel[open]){overflow:hidden}
 <p>Enter your saved recovery code. If you verified your email, we’ll also send a code there. Without your recovery code, we cannot restore your history.</p>
 <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
 <label>Recovery code<input type="password" name="code" autocomplete="off" required maxlength="48"></label>
-<label>New password (15–128 characters)<input name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
-<label>Repeat new password<input name="again" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
+<label>New password (6–15 characters)<input name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="15"></label>
+<label>Repeat new password<input name="again" type="password" autocomplete="new-password" required minlength="6" maxlength="15"></label>
 <div id="resetMail" hidden><p>Confirm your password reset by email.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><button type="submit">Reset password</button><button id="resetCancel" type="button">Back to sign in</button></form>
 <section hidden><p>New orders placed while signed in appear here. Guest orders and WhatsApp conversations are separate.</p>
 <form id="legacyMail" hidden><div id="legacyBox" hidden><p>Verify your email for order confirmations.</p><button type="button" data-send>Send email code</button><label>8-digit email code<input inputmode="numeric" autocomplete="one-time-code" name="otp" maxlength="8" pattern="[0-9]{8}" disabled></label><small role="status"></small></div><button>Verify email</button></form><div id="historyList"></div><button id="older">Older</button> <button id="newer">Newer</button>
@@ -147,7 +147,7 @@ async function show(){
 }
 trigger.onclick=e=>{e.preventDefault();offset=0;panel.showModal();panel.scrollTop=0;show()};
 $('#closeAccount').onclick=()=>panel.close();
-const hint=document.createElement('small');hint.hidden=true;hint.textContent='Use 15–128 characters. Try a few unrelated words.';form.elements.password.before(hint);
+const hint=document.createElement('small');hint.hidden=true;hint.textContent='Use 6–15 characters. For better security, choose a unique password of 12–15 characters.';form.elements.password.before(hint);
 for(const f of [form,$('#recovery')]){
  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='Show passwords';
  const fields=[f.elements.password,f.elements.again];
@@ -181,6 +181,7 @@ panel.onclose=()=>{seq++;form.reset();$('#historyList').replaceChildren()};
 $('#switchAccount').onclick=()=>{
  join=!join;hint.hidden=!join;toggleCode($('#signupMail'),join);$('#resetStart').hidden=join;$('#repeatField').hidden=$('#joinNote').hidden=!join;form.elements.again.disabled=!join;form.elements.again.required=join;
  form.elements.password.autocomplete=join?'new-password':'current-password';
+ form.elements.password.maxLength=join?15:128;
  submit.textContent=join?'Create account':'Sign in';$('#switchAccount').textContent=join?'Already registered? Sign in':'Create account';const address=form.elements.email.value;form.reset();form.elements.email.value=address;show();panel.scrollTop=0;form.elements.email.focus({preventScroll:true})
 };
 const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
