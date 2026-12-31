@@ -30,7 +30,7 @@ dek450CatalogReady.then(loaded=>{
  if(p.unit&&!Number.isFinite(Number(p.unit)))line('Unit',p.unit);
  for(const key of ['brand','model'])if(p[key]&&!/to confirm|unknown|^n\/a$/i.test(p[key]))line(key==='brand'?'Brand':'Model',p[key]);
  if(p.specification&&!summary.parentElement.innerText.includes(p.specification))line('Current specifications',p.specification);
- if(p.warranty||/equipment|monitor|chair|microscop/i.test(p.name+' '+p.category))line('Warranty and service',p.warranty||'Ask sales to include coverage, exclusions, installation costs and service arrangements in your written quote.');
+ if(p.warranty||/equipment|monitor|chair|microscop/i.test(p.name+' '+p.category))line('Warranty and service',p.warranty||'Get warranty terms, exclusions, installation costs and service details in writing.');
 });
 
 requestButton.addEventListener("click", async () => {
@@ -42,7 +42,7 @@ requestButton.addEventListener("click", async () => {
   const product = syncRequestAction();
   requestButton.removeAttribute("aria-busy");
   if (!product || product.stock === false || product.quantity===0) {
-    requestStatus.textContent = "This product is unavailable for online requests. Contact sales for help.";
+    requestStatus.textContent = "Contact sales to request this item.";
     return;
   }
 
@@ -52,7 +52,7 @@ requestButton.addEventListener("click", async () => {
     return;
   }
   requestStatus.textContent = result === "full"
-    ? "The maximum quantity for this product is already in your request."
+    ? "Maximum quantity reached."
     : product.name + " added to your request.";
   reviewRequest.hidden = false;
 });
