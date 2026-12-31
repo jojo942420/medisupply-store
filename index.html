@@ -239,13 +239,14 @@
       <div class="catalog-main">
         <div class="browse-results">
           <h3 id="browse-title">All products</h3>
-          <p class="browse-count"><span id="sortSummary"></span><span id="resultCount" role="status"></span></p>
+          <p class="browse-count"><span id="sortSummary"></span><span id="resultCount" role="status">Loading current prices and stock…</span></p>
         </div>
         <div id="cartNotice" class="cart-notice" role="status"></div>
         <p class="bulk-quote"><a href="request-a-quote.html">Bulk or custom quote</a></p>
         <div id="compareBar" hidden><button type="button" id="showCompare">Compare</button> <button type="button" id="clearCompare">Clear</button><span role="status"></span></div>
 <dialog id="compareSheet" aria-label="Product comparison"><button type="button">Close comparison</button><div></div></dialog>
-<div class="grid" id="products"></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 20px"><label><input type="checkbox" id="pricedOnly"> Show listed prices only</label><label><input type="checkbox" id="stockOnly"> In stock only</label></div>
+<div class="grid" id="products" aria-busy="true"></div>
         <button class="load-products" id="loadProducts" type="button" aria-controls="products" hidden>Show more products</button>
       </div>
     </div>
@@ -408,7 +409,7 @@ function productCard(product, index) {
   const productTitle = publishedProductIds.has(product.id)
     ? '<a href="products/' + encodeURIComponent(product.id) + '.html">' + name + '</a>'
     : name;
-  const price = Number.isFinite(product.price)
+  const price = hasPrice(product)
     ? '<p class="product-price"><span class="price-label">Price</span><data value="' + product.price + '">' + priceFormatter.formatToParts(product.price)
         .map(({ type, value }) => type === "currency" ? '<span class="price-currency">' + value + '</span> ' : value)
         .join("") + '</data></p>'
@@ -421,7 +422,7 @@ function productCard(product, index) {
   const known = value => value && !/to confirm|^unknown$|^n\/a$/i.test(value);
   const badge = known(product.brand) ? '<span class="maker">' + escapeHtml(product.brand) + '</span>' : '';
   const model = known(product.model) ? product.model : product.category;
-  const facts = [['Category',product.category],['Model',product.model],['Unit',Number.isFinite(Number(product.unit))?'':product.unit],['Description',product.description],['Specifications',product.specification]]
+  const facts = [['Category',product.category],['Model',product.model],['Unit',Number.isFinite(Number(product.unit))?'':product.unit],['Description',product.description],['Specifications',product.specification],['Warranty and service',product.warranty||(/equipment|microscop|chair|monitor/i.test(product.category+' '+product.name)?'Before accepting a quote, ask for written coverage, exclusions, installation costs and servicing arrangements.':'')]]
     .filter(([,value]) => known(value)).map(([key,value]) => '<div><dt>'+key+'</dt><dd>'+escapeHtml(String(value))+'</dd></div>').join('');
   return '<article class="card" data-product="' + index + '" data-view="0"><div class="signature-media">' + renderPhotoGallery(product, name) + badge +
     '</div><div class="body"><div class="signature-meta"><p class="brand-model">' + escapeHtml(model || '') + '</p><div class="stock ' + (product.stock === true ? 'in' : product.stock === false ? 'out' : '') + '">' + availability + '</div></div><h3>' + productTitle +
@@ -430,15 +431,62 @@ function productCard(product, index) {
     '<a target="_blank" rel="noopener" href="https://wa.me/233533805134?text='+encodeURIComponent('Please confirm price, availability, exact configuration, delivery time and applicable warranty for '+product.name+' ('+product.id+').')+'">Ask sales about this item ↗</a></details><label class="pick"><input type="checkbox" data-compare '+(chosen.has(product.id)?'checked':'')+'>Compare</label><div class="card-footer"><div class="price-panel">' + price + '</div>' + action + '</div></div></article>';
 }
 
+function browsingTools(anchor, list, open, available) {
+  const box=document.createElement('section');
+  box.style.cssText='grid-column:1/-1;margin:16px 0;color:inherit;font:inherit';
+  anchor.after(box);
+  let recent=[];
+  function display(){
+    box.replaceChildren();
+    const index=new Map(list().map(p=>[p.id,p]));
+    const seen=recent.map(id=>index.get(id)).filter(Boolean);
+    if(!seen.length)return;
+    function row(title, entries){
+      if(!entries.length)return;
+      const line=document.createElement('div');
+      line.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0';
+      const heading=document.createElement('strong');heading.textContent=title;line.append(heading);
+      for(const p of entries){
+        const b=document.createElement('button');b.type='button';b.textContent=p.name;
+        b.style.cssText='background:white;border:1px solid #abbcbb;color:#123f40;border-radius:7px;min-height:44px;padding:8px 12px;font:inherit;text-align:left';
+        b.onclick=()=>open(p);line.append(b);
+      }
+      box.append(line);
+    }
+    row('Recently viewed',seen);
+    const related=list().filter(p=>p.category===seen[0].category&&!recent.includes(p.id)&&available(p));
+    row('More in '+seen[0].category,related.slice(0,3));
+    const clear=document.createElement('button');clear.type='button';clear.textContent='Clear recently viewed';
+    clear.style.cssText='border:none;background:transparent;color:inherit;text-decoration:underline;font:inherit;min-height:44px';
+    clear.onclick=()=>{recent=[];display()};box.append(clear);
+  }
+  return { remember(p){recent=[p.id,...recent.filter(id=>id!==p.id)].slice(0,4);display()},display };
+}
+
+const pricedOnly=document.getElementById('pricedOnly'),stockOnly=document.getElementById('stockOnly');
+const rank=p=>p.stock===false||p.quantity===0?-1:2*Number(hasPrice(p))+Number(inStock(p));
+const hasPrice=p=>Number.isFinite(p.price)&&p.price>0;
+const inStock=p=>p.stock!==false&&p.quantity!==0&&(p.stock===true||Number.isInteger(p.quantity)&&p.quantity>0);
+const browsing=browsingTools(catalog,()=>products,p=>{
+  search.value=p.name;pricedOnly.checked=stockOnly.checked=false;selectCategory('All');catalog.scrollIntoView({block:'center'});
+},inStock);
+catalog.addEventListener('click',e=>{
+  const card=e.target.closest('[data-product]');
+  if(card&&e.target.closest('summary,.gallery-open,h3 a,[data-add]'))browsing.remember(products[Number(card.dataset.product)]);
+});
+for(const filter of [pricedOnly,stockOnly])filter.onchange=()=>selectCategory(category);
+let ready=false;
 function render({ append = false } = {}) {
+  if(!ready)return;
   hints.replaceChildren(...products.filter(p=>category==='All'||category===p.category).map(p=>new Option(p.name,p.name)));
   queueMicrotask(updateCompare);
   const query = search.value.trim().toLowerCase();
   const items = products.map((product, index) => ({product, index})).filter(({product}) =>
-    (category === "All" || product.category === category) &&
+    (!pricedOnly.checked||hasPrice(product)) && (!stockOnly.checked||inStock(product)) && (category === "All" || product.category === category) &&
     query.split(/\s+/).every(term=>[product.name,product.description,product.category,product.brand,product.model,product.specification].join(' ').toLowerCase().includes(term)));
-  if(sortOrder==='price')items.sort((a,b)=>(a.product.price??Infinity)-(b.product.price??Infinity));
-  else if(sortOrder==='stock')items.sort((a,b)=>Number(b.product.stock===true)-Number(a.product.stock===true));
+  if(sortOrder==='catalogue')items.sort((a,b)=>rank(b.product)-rank(a.product));
+  else if(sortOrder==='price')items.sort((a,b)=>(a.product.price??Infinity)-(b.product.price??Infinity));
+  else if(sortOrder==='stock')items.sort((a,b)=>Number(inStock(b.product))-Number(inStock(a.product)));
   else if (sortOrder !== "catalogue") {
     const direction = sortOrder === "name-asc" ? 1 : -1;
     items.sort((first, second) => direction * nameOrder.compare(first.product.name, second.product.name));
@@ -569,6 +617,7 @@ search.addEventListener("input", () => {
 });
 catalog.addEventListener("click", event => {
   if (!event.target.closest("[data-clear-search]")) return;
+  pricedOnly.checked=stockOnly.checked=false;
   search.value = "";
   selectCategory("All");
   search.focus();
@@ -641,8 +690,9 @@ const requestedCategory = new URLSearchParams(location.search).get("category");
 const categoryNames = filters.map(button => button.dataset.filter);
 selectCategory(categoryNames.includes(requestedCategory) ? requestedCategory : "All");
 dek450CatalogReady.then(loaded => {
-  if (!loaded) return;
+  ready=true;catalog.setAttribute('aria-busy','false');
+  if(!loaded){const warning=document.createElement('p');warning.textContent='Showing the saved catalogue. Confirm availability with sales before ordering.';catalog.before(warning);}
   updateBasketCount();
   render();
 });
-</script><script src="/customer.js?v=4"></script></body></html>
+</script><script src="/customer.js?v=5"></script></body></html>
